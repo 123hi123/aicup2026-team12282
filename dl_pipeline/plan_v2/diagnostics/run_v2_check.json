@@ -1,0 +1,1946 @@
+{
+ "time": "2026-11-23 10:48:47",
+ "plan": "/home/joe/aicup/plan_v2",
+ "smoke": false,
+ "folds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "schedule": "reduced",
+ "strict": false,
+ "n_fail": 0,
+ "n_warn": 7,
+ "results": [
+  {
+   "status": "INFO",
+   "name": "scope",
+   "detail": "PLAN=/home/joe/aicup/plan_v2 SMOKE=False schedule=reduced folds=[0, 1, 2, 3, 4] test_stems=696/696"
+  },
+  {
+   "status": "PASS",
+   "name": "STAGE_0.DONE (shared, /home/joe/aicup/plan_v2/logs)",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "STAGE_1.DONE (shared, /home/joe/aicup/plan_v2/logs)",
+   "detail": "Stage-1 HARD gates passed"
+  },
+  {
+   "status": "PASS",
+   "name": "strict folds: 0 segments split across folds",
+   "detail": "0/166"
+  },
+  {
+   "status": "PASS",
+   "name": "strict folds: cover every train stem",
+   "detail": "1046"
+  },
+  {
+   "status": "PASS",
+   "name": "cache/ir_detrend_info.parquet: exists",
+   "detail": "/home/joe/aicup/plan_v2/cache/ir_detrend_info.parquet"
+  },
+  {
+   "status": "PASS",
+   "name": "cache/ir_detrend_info.parquet: columns",
+   "detail": "2788 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "cache/agc_info.parquet: exists",
+   "detail": "/home/joe/aicup/plan_v2/cache/ir_agc/agc_info.parquet"
+  },
+  {
+   "status": "PASS",
+   "name": "cache/agc_info.parquet: columns",
+   "detail": "1046 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "cache/thermal_v3_train_gt.parquet: exists",
+   "detail": "/home/joe/aicup/plan_v2/cache/thermal_v3_train_gt.parquet"
+  },
+  {
+   "status": "PASS",
+   "name": "cache/thermal_v3_train_gt.parquet: columns",
+   "detail": "53402 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "cache/thermal_v3_test_ref.parquet: exists",
+   "detail": "/home/joe/aicup/plan_v2/cache/thermal_v3_test_ref.parquet"
+  },
+  {
+   "status": "PASS",
+   "name": "cache/thermal_v3_test_ref.parquet: columns",
+   "detail": "27437 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "cache/thermal_v3_ecdf.json: exists",
+   "detail": "/home/joe/aicup/plan_v2/cache/thermal_v3_ecdf.json"
+  },
+  {
+   "status": "PASS",
+   "name": "thermal_v3_ecdf: three references",
+   "detail": "{'IR_gray', 'IR_pseudo', 'IR_pseudo_test'}"
+  },
+  {
+   "status": "INFO",
+   "name": "thermal_v3 fallback (u3 = max(u3_raw, u_v2))",
+   "detail": "{'IR_gray': False, 'IR_pseudo': False, 'IR_pseudo_test': False}"
+  },
+  {
+   "status": "PASS",
+   "name": "diagnostics/thermal_v3_validation.json: exists",
+   "detail": "/home/joe/aicup/plan_v2/diagnostics/thermal_v3_validation.json"
+  },
+  {
+   "status": "PASS",
+   "name": "diagnostics/ir_detrend_validation.json: exists",
+   "detail": "/home/joe/aicup/plan_v2/diagnostics/ir_detrend_validation.json"
+  },
+  {
+   "status": "INFO",
+   "name": "detrend_effective (D16)",
+   "detail": "[True, True]"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/det_raw_polys: exists",
+   "detail": "331556 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/det_raw_polys: columns",
+   "detail": "14 cols"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/det_raw_polys: dtypes",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/det_raw_polys: no NaN / null in key and probability columns",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/det_raw_polys: IR rows only (EO stays in inherited/)",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/det_raw_polys: round-2 rows only",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/det_raw_polys: branches",
+   "detail": "['obb', 'obbg', 'seg']"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/det_raw_polys: conf in [0, 1]",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/det_raw_polys: degenerate raw quads (counted, dropped by the fusion)",
+   "detail": "0/331556"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/det_raw_polys: rows come from the image's strict-fold model",
+   "detail": "0 rows differ"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/det_raw_polys: both views present",
+   "detail": "['agc', 'orig']"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/det_raw_polys: every (branch, view) has 5 folds",
+   "detail": "{('obb', 'agc'): 5, ('obb', 'orig'): 5, ('obbg', 'agc'): 5, ('obbg', 'orig'): 5, ('seg', 'agc'): 5, ('seg', 'orig'): 5}"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: exists",
+   "detail": "28309 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: columns",
+   "detail": "56 cols"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: dtypes",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: no NaN / null in key and probability columns",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: split == train",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: key == key_of(split, mod, stem)",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: domain == V.domain_of(key, view)",
+   "detail": "0 rows differ"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: EO rows are view 'orig'",
+   "detail": "0 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: (key, view, cand_id) unique",
+   "detail": "0 duplicates"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: poly quads valid (area >= 1)",
+   "detail": "0/28309 bad"
+  },
+  {
+   "status": "INFO",
+   "name": "oof/r1/candidates: poly quads overshooting the image (clipped by Stage 5)",
+   "detail": "1094/28309, max 102.6 px"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: poly_mean quads valid (area >= 1)",
+   "detail": "0/28309 bad"
+  },
+  {
+   "status": "INFO",
+   "name": "oof/r1/candidates: poly_mean quads overshooting the image (clipped by Stage 5)",
+   "detail": "951/28309, max 102.6 px"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: poly_er quads valid (area >= 1)",
+   "detail": "0/28309 bad"
+  },
+  {
+   "status": "INFO",
+   "name": "oof/r1/candidates: poly_er quads overshooting the image (clipped by Stage 5)",
+   "detail": "1020/28309, max 102.6 px"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: f_vote in [0, 1]",
+   "detail": "min 0.1667 max 1"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: f_panel_seg in [0, 1]",
+   "detail": "min 0 max 0.9836"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: f_panel_obb in [0, 1]",
+   "detail": "min 0 max 0.989"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: f_panel_obbg in [0, 1]",
+   "detail": "min 0 max 0.9861"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: f_anom_seg in [0, 1]",
+   "detail": "min 0 max 0.9832"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: f_anom_obb in [0, 1]",
+   "detail": "min 0 max 0.9871"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: f_anom_obbg in [0, 1]",
+   "detail": "min 0 max 0.9888"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: IR rows fold_src == 'strict'",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: round-1 table is IR only",
+   "detail": "0 EO rows"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: round == 1",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: IR fold == V.fold_of()[stem] (strict folds)",
+   "detail": "0 rows differ"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/r1/candidates: IR stems within the run's strict validation stems",
+   "detail": "0 outside, e.g. []"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: exists",
+   "detail": "87839 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: columns",
+   "detail": "56 cols"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: dtypes",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: no NaN / null in key and probability columns",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: split == train",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: key == key_of(split, mod, stem)",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: domain == V.domain_of(key, view)",
+   "detail": "0 rows differ"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: EO rows are view 'orig'",
+   "detail": "0 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: (key, view, cand_id) unique",
+   "detail": "0 duplicates"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: poly quads valid (area >= 1)",
+   "detail": "0/87839 bad"
+  },
+  {
+   "status": "INFO",
+   "name": "oof/candidates: poly quads overshooting the image (clipped by Stage 5)",
+   "detail": "3434/87839, max 250.4 px"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: poly_mean quads valid (area >= 1)",
+   "detail": "0/87839 bad"
+  },
+  {
+   "status": "INFO",
+   "name": "oof/candidates: poly_mean quads overshooting the image (clipped by Stage 5)",
+   "detail": "3205/87839, max 250.4 px"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: poly_er quads valid (area >= 1)",
+   "detail": "0/87839 bad"
+  },
+  {
+   "status": "INFO",
+   "name": "oof/candidates: poly_er quads overshooting the image (clipped by Stage 5)",
+   "detail": "3267/87839, max 250.4 px"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: f_vote in [0, 1]",
+   "detail": "min 0.1667 max 1"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: f_panel_seg in [0, 1]",
+   "detail": "min 0 max 0.9868"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: f_panel_obb in [0, 1]",
+   "detail": "min 0 max 0.9905"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: f_panel_obbg in [0, 1]",
+   "detail": "min 0 max 0.99"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: f_anom_seg in [0, 1]",
+   "detail": "min 0 max 0.9902"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: f_anom_obb in [0, 1]",
+   "detail": "min 0 max 0.9893"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: f_anom_obbg in [0, 1]",
+   "detail": "min 0 max 0.9885"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: IR rows fold_src == 'strict'",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: EO rows fold_src == 'v1'",
+   "detail": "30772 EO rows"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: round == 2 (IR) / 0 (EO)",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: IR fold == V.fold_of()[stem] (strict folds)",
+   "detail": "0 rows differ"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: EO fold == v1 fold of the stem",
+   "detail": "0 rows differ"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: IR rows in both views",
+   "detail": "['agc', 'orig']"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: IR stems within the run's strict validation stems",
+   "detail": "0 outside, e.g. []"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: EO cand_id set == v1 EO cand_id set",
+   "detail": "v2 30772 v1 30772; only v2 0, only v1 0"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/candidates: EO geom_fallback image share <= 0.01",
+   "detail": "0.0000"
+  },
+  {
+   "status": "PASS",
+   "name": "test/det_raw_polys: exists",
+   "detail": "868424 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "test/det_raw_polys: columns",
+   "detail": "14 cols"
+  },
+  {
+   "status": "PASS",
+   "name": "test/det_raw_polys: dtypes",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/det_raw_polys: no NaN / null in key and probability columns",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/det_raw_polys: IR rows only (EO stays in inherited/)",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/det_raw_polys: round-2 rows only",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/det_raw_polys: branches",
+   "detail": "['obb', 'obbg', 'seg']"
+  },
+  {
+   "status": "PASS",
+   "name": "test/det_raw_polys: conf in [0, 1]",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/det_raw_polys: degenerate raw quads (counted, dropped by the fusion)",
+   "detail": "0/868424"
+  },
+  {
+   "status": "PASS",
+   "name": "test/det_raw_polys: stems within the run's test stems",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/det_raw_polys: 3 branches x 5 fold models",
+   "detail": "{'obb': 5, 'obbg': 5, 'seg': 5}"
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: exists",
+   "detail": "32779 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: columns",
+   "detail": "52 cols"
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: dtypes",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: no NaN / null in key and probability columns",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: split == test",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: key == key_of(split, mod, stem)",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: domain == V.domain_of(key, view)",
+   "detail": "0 rows differ"
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: test rows are view 'orig'",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: EO rows are view 'orig'",
+   "detail": "0 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: (key, view, cand_id) unique",
+   "detail": "0 duplicates"
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: poly quads valid (area >= 1)",
+   "detail": "0/32779 bad"
+  },
+  {
+   "status": "INFO",
+   "name": "test/r1/candidates: poly quads overshooting the image (clipped by Stage 5)",
+   "detail": "1495/32779, max 80.8 px"
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: poly_mean quads valid (area >= 1)",
+   "detail": "0/32779 bad"
+  },
+  {
+   "status": "INFO",
+   "name": "test/r1/candidates: poly_mean quads overshooting the image (clipped by Stage 5)",
+   "detail": "1485/32779, max 80.8 px"
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: poly_er quads valid (area >= 1)",
+   "detail": "0/32779 bad"
+  },
+  {
+   "status": "INFO",
+   "name": "test/r1/candidates: poly_er quads overshooting the image (clipped by Stage 5)",
+   "detail": "1443/32779, max 80.8 px"
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: f_vote in [0, 1]",
+   "detail": "min 0.03333 max 1"
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: f_panel_seg in [0, 1]",
+   "detail": "min 0 max 0.9777"
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: f_panel_obb in [0, 1]",
+   "detail": "min 0 max 0.9834"
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: f_panel_obbg in [0, 1]",
+   "detail": "min 0 max 0.982"
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: f_anom_seg in [0, 1]",
+   "detail": "min 0 max 0.8355"
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: f_anom_obb in [0, 1]",
+   "detail": "min 0 max 0.9565"
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: f_anom_obbg in [0, 1]",
+   "detail": "min 0 max 0.9474"
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: IR rows fold_src == 'strict'",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: round-1 table is IR only",
+   "detail": "0 EO rows"
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: round == 1",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: test rows fold == -1",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/r1/candidates: IR stems within the run's test stems",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: exists",
+   "detail": "74619 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: columns",
+   "detail": "52 cols"
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: dtypes",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: no NaN / null in key and probability columns",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: split == test",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: key == key_of(split, mod, stem)",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: domain == V.domain_of(key, view)",
+   "detail": "0 rows differ"
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: test rows are view 'orig'",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: EO rows are view 'orig'",
+   "detail": "0 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: (key, view, cand_id) unique",
+   "detail": "0 duplicates"
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: poly quads valid (area >= 1)",
+   "detail": "0/74619 bad"
+  },
+  {
+   "status": "INFO",
+   "name": "test/candidates: poly quads overshooting the image (clipped by Stage 5)",
+   "detail": "2541/74619, max 159.4 px"
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: poly_mean quads valid (area >= 1)",
+   "detail": "0/74619 bad"
+  },
+  {
+   "status": "INFO",
+   "name": "test/candidates: poly_mean quads overshooting the image (clipped by Stage 5)",
+   "detail": "2617/74619, max 159.4 px"
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: poly_er quads valid (area >= 1)",
+   "detail": "0/74619 bad"
+  },
+  {
+   "status": "INFO",
+   "name": "test/candidates: poly_er quads overshooting the image (clipped by Stage 5)",
+   "detail": "2594/74619, max 159.4 px"
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: f_vote in [0, 1]",
+   "detail": "min 0.03333 max 1"
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: f_panel_seg in [0, 1]",
+   "detail": "min 0 max 0.9849"
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: f_panel_obb in [0, 1]",
+   "detail": "min 0 max 0.9865"
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: f_panel_obbg in [0, 1]",
+   "detail": "min 0 max 0.9834"
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: f_anom_seg in [0, 1]",
+   "detail": "min 0 max 0.9806"
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: f_anom_obb in [0, 1]",
+   "detail": "min 0 max 0.978"
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: f_anom_obbg in [0, 1]",
+   "detail": "min 0 max 0.9771"
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: IR rows fold_src == 'strict'",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: EO rows fold_src == 'v1'",
+   "detail": "43516 EO rows"
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: round == 2 (IR) / 0 (EO)",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: test rows fold == -1",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: IR stems within the run's test stems",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: EO cand_id set == v1 EO cand_id set",
+   "detail": "v2 43516 v1 43516; only v2 0, only v1 0"
+  },
+  {
+   "status": "PASS",
+   "name": "test/candidates: EO geom_fallback image share <= 0.01",
+   "detail": "0.0000"
+  },
+  {
+   "status": "PASS",
+   "name": "datasets: data.yaml files found",
+   "detail": "30 under /home/joe/aicup/plan_v2/cache/scratch/yolo"
+  },
+  {
+   "status": "PASS",
+   "name": "datasets: val lists = strict fold-val originals only (no test stem, no pl__ item)",
+   "detail": "30 data.yaml, 6276 val items; 0 bad []"
+  },
+  {
+   "status": "PASS",
+   "name": "pseudo_labels_ir: tables exist",
+   "detail": "/home/joe/aicup/plan_v2/cache/pseudo_labels_ir"
+  },
+  {
+   "status": "PASS",
+   "name": "pseudo_labels_ir: columns",
+   "detail": "13506 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "pseudo_labels_ir/images: columns",
+   "detail": "696 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "pseudo-labelled stems are test stems",
+   "detail": "696 stems, 0 outside"
+  },
+  {
+   "status": "PASS",
+   "name": "pseudo_labels_ir: pl_fold == V.pl_fold(stem)",
+   "detail": ""
+  },
+  {
+   "status": "INFO",
+   "name": "pseudo-labels r2_skip",
+   "detail": "False"
+  },
+  {
+   "status": "INFO",
+   "name": "pseudo-labels used_det images",
+   "detail": "220"
+  },
+  {
+   "status": "PASS",
+   "name": "corner_refiner/consensus_EO.json: exists",
+   "detail": "/home/joe/aicup/plan_v2/checkpoints/corner_refiner/consensus_EO.json"
+  },
+  {
+   "status": "PASS",
+   "name": "consensus_EO: geom_src / geom_allowed",
+   "detail": "consensus of ['mean', 'consensus']"
+  },
+  {
+   "status": "PASS",
+   "name": "corner_refiner/consensus_IR.json: exists",
+   "detail": "/home/joe/aicup/plan_v2/checkpoints/corner_refiner/consensus_IR.json"
+  },
+  {
+   "status": "PASS",
+   "name": "consensus_IR: geom_src / geom_allowed",
+   "detail": "consensus of ['mean', 'consensus']"
+  },
+  {
+   "status": "WARN",
+   "name": "consensus_IR: geom_direction_mismatch (acceptance 4)",
+   "detail": "['geom_direction_mismatch: consensus OOF mean r +0.00403 vs poly_mean but test proxy IoU -0.00040 (OOF proxy 0.00015999999999993797)']"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/crop_cls_probs: exists",
+   "detail": "171146 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/crop_cls_probs: columns",
+   "detail": "122 cols"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/crop_cls_probs: dtypes",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/crop_cls_probs: no NaN / null in key and probability columns",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/crop_cls_probs: split == train",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/crop_cls_probs: key == key_of(split, mod, stem)",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/crop_cls_probs: domain == V.domain_of(key, view)",
+   "detail": "0 rows differ"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/crop_cls_probs: EO rows are view 'orig'",
+   "detail": "0 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/crop_cls_probs: (key, view, source, cand_id, gt_idx) unique",
+   "detail": "0 duplicates"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/crop_cls_probs: p_anom in [0, 1]",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/crop_cls_probs: p_vis in [0, 1]",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/crop_cls_probs: p_tab in [0, 1]",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/crop_cls_probs: p_anom_cal in [0, 1]",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/crop_cls_probs: p_vis_cal in [0, 1]",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/crop_cls_probs: p_tab_cal in [0, 1]",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/crop_cls_probs: oof_leaky_v1 set exactly on EO train rows",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/crop_cls_probs: every cand row has a candidate",
+   "detail": "0 rows without candidate"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/crop_cls_probs: every candidate has a classifier row",
+   "detail": "0/87839 missing"
+  },
+  {
+   "status": "PASS",
+   "name": "test/crop_cls_probs: exists",
+   "detail": "74619 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "test/crop_cls_probs: columns",
+   "detail": "122 cols"
+  },
+  {
+   "status": "PASS",
+   "name": "test/crop_cls_probs: dtypes",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/crop_cls_probs: no NaN / null in key and probability columns",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/crop_cls_probs: split == test",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/crop_cls_probs: key == key_of(split, mod, stem)",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/crop_cls_probs: domain == V.domain_of(key, view)",
+   "detail": "0 rows differ"
+  },
+  {
+   "status": "PASS",
+   "name": "test/crop_cls_probs: test rows are view 'orig'",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/crop_cls_probs: EO rows are view 'orig'",
+   "detail": "0 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "test/crop_cls_probs: (key, view, source, cand_id, gt_idx) unique",
+   "detail": "0 duplicates"
+  },
+  {
+   "status": "PASS",
+   "name": "test/crop_cls_probs: p_anom in [0, 1]",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/crop_cls_probs: p_vis in [0, 1]",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/crop_cls_probs: p_tab in [0, 1]",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/crop_cls_probs: p_anom_cal in [0, 1]",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/crop_cls_probs: p_vis_cal in [0, 1]",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/crop_cls_probs: p_tab_cal in [0, 1]",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/crop_cls_probs: oof_leaky_v1 set exactly on EO train rows",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/crop_cls_probs: every cand row has a candidate",
+   "detail": "0 rows without candidate"
+  },
+  {
+   "status": "PASS",
+   "name": "test/crop_cls_probs: every candidate has a classifier row",
+   "detail": "0/74619 missing"
+  },
+  {
+   "status": "PASS",
+   "name": "test/crop_cls_emb_folds: exists",
+   "detail": "/home/joe/aicup/plan_v2/test_preds/crop_cls_emb_folds.parquet"
+  },
+  {
+   "status": "PASS",
+   "name": "test/crop_cls_emb_folds: columns",
+   "detail": "373095 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/stage4_features: exists",
+   "detail": "7335 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/stage4_features: columns",
+   "detail": "7335 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/stage4_clf_probs: exists",
+   "detail": "7335 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/stage4_clf_probs: columns",
+   "detail": "7335 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/stage4_vlm_probs: exists",
+   "detail": "444 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/stage4_vlm_probs: columns",
+   "detail": "444 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/reason_mbr: exists",
+   "detail": "8061 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/reason_mbr: columns",
+   "detail": "26 cols"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/reason_mbr: dtypes",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/reason_mbr: no NaN / null in key and probability columns",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/reason_mbr: split == train",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/reason_mbr: key == key_of(split, mod, stem)",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/reason_mbr: domain == V.domain_of(key, view)",
+   "detail": "0 rows differ"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/reason_mbr: EO rows are view 'orig'",
+   "detail": "0 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/reason_mbr: (key, view, source, cand_id, gt_idx) unique",
+   "detail": "0 duplicates"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/reason_mbr: (key, fill_id) unique",
+   "detail": "0 filled polygon rows"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/reason_mbr: non-empty reason",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "oof/reason_mbr: EO rows reason_src == 'v1'",
+   "detail": "726 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/reason_mbr: IR rows reason_src in {vlm+clf+xm, clf+xm}",
+   "detail": "{'clf+xm': 6891, 'vlm+clf+xm': 444}"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/reason_mbr: IR vlm_src values",
+   "detail": "{'none': 6891, 'v1_oof_leaky': 444}"
+  },
+  {
+   "status": "PASS",
+   "name": "oof/reason_mbr: IR cause_probs are JSON distributions",
+   "detail": "0 bad rows"
+  },
+  {
+   "status": "PASS",
+   "name": "test/stage4_features: exists",
+   "detail": "3623 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "test/stage4_features: columns",
+   "detail": "3623 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "test/stage4_clf_probs: exists",
+   "detail": "3623 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "test/stage4_clf_probs: columns",
+   "detail": "3623 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "test/stage4_vlm_probs: exists",
+   "detail": "3623 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "test/stage4_vlm_probs: columns",
+   "detail": "3623 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "test/reason_mbr: exists",
+   "detail": "3713 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "test/reason_mbr: columns",
+   "detail": "26 cols"
+  },
+  {
+   "status": "PASS",
+   "name": "test/reason_mbr: dtypes",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/reason_mbr: no NaN / null in key and probability columns",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/reason_mbr: split == test",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/reason_mbr: key == key_of(split, mod, stem)",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/reason_mbr: domain == V.domain_of(key, view)",
+   "detail": "0 rows differ"
+  },
+  {
+   "status": "PASS",
+   "name": "test/reason_mbr: test rows are view 'orig'",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/reason_mbr: EO rows are view 'orig'",
+   "detail": "0 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "test/reason_mbr: (key, view, source, cand_id, gt_idx) unique",
+   "detail": "0 duplicates"
+  },
+  {
+   "status": "PASS",
+   "name": "test/reason_mbr: (key, fill_id) unique",
+   "detail": "9 filled polygon rows"
+  },
+  {
+   "status": "PASS",
+   "name": "test/reason_mbr: non-empty reason",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "test/reason_mbr: EO rows reason_src == 'v1'",
+   "detail": "90 rows"
+  },
+  {
+   "status": "PASS",
+   "name": "test/reason_mbr: IR rows reason_src in {vlm+clf+xm, clf+xm}",
+   "detail": "{'vlm+clf+xm': 3623}"
+  },
+  {
+   "status": "PASS",
+   "name": "test/reason_mbr: IR vlm_src values",
+   "detail": "{'v2_infer': 2787, 'v1_cache': 836}"
+  },
+  {
+   "status": "PASS",
+   "name": "test/reason_mbr: IR cause_probs are JSON distributions",
+   "detail": "0 bad rows"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_primary.json: exists",
+   "detail": "/home/joe/aicup/plan_v2/submissions/sub_v2_primary.json"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_primary.json: UTF-8 without BOM",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_primary.json: keys == test_images.csv (same order)",
+   "detail": "1392 vs 1392"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_primary.json: labels / quads / reasons valid",
+   "detail": "0 bad []"
+  },
+  {
+   "status": "INFO",
+   "name": "submission sub_v2_primary.json: content",
+   "detail": "64113 objects {'solar_panel': 63728, 'crack': 41, 'hotspot': 344}"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_primary.json: official make_submission.py --check",
+   "detail": "['  物件        64113 個（solar_panel 63728、hotspot 344、crack 41）', '通過格式檢查只代表可以被正常評分，不代表分數高低。']"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_primary.json: SHA256SUMS.txt entry matches",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_high_prec.json: exists",
+   "detail": "/home/joe/aicup/plan_v2/submissions/sub_v2_high_prec.json"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_high_prec.json: UTF-8 without BOM",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_high_prec.json: keys == test_images.csv (same order)",
+   "detail": "1392 vs 1392"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_high_prec.json: labels / quads / reasons valid",
+   "detail": "0 bad []"
+  },
+  {
+   "status": "INFO",
+   "name": "submission sub_v2_high_prec.json: content",
+   "detail": "64113 objects {'solar_panel': 63779, 'crack': 41, 'hotspot': 293}"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_high_prec.json: official make_submission.py --check",
+   "detail": "['  物件        64113 個（solar_panel 63779、hotspot 293、crack 41）', '通過格式檢查只代表可以被正常評分，不代表分數高低。']"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_high_prec.json: SHA256SUMS.txt entry matches",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_cliff_safe.json: exists",
+   "detail": "/home/joe/aicup/plan_v2/submissions/sub_v2_cliff_safe.json"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_cliff_safe.json: UTF-8 without BOM",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_cliff_safe.json: keys == test_images.csv (same order)",
+   "detail": "1392 vs 1392"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_cliff_safe.json: labels / quads / reasons valid",
+   "detail": "0 bad []"
+  },
+  {
+   "status": "INFO",
+   "name": "submission sub_v2_cliff_safe.json: content",
+   "detail": "64122 objects {'solar_panel': 63498, 'crack': 41, 'hotspot': 583}"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_cliff_safe.json: official make_submission.py --check",
+   "detail": "['  物件        64122 個（solar_panel 63498、hotspot 583、crack 41）', '通過格式檢查只代表可以被正常評分，不代表分數高低。']"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_cliff_safe.json: SHA256SUMS.txt entry matches",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L1_pseudo_only.json: exists",
+   "detail": "/home/joe/aicup/plan_v2/submissions/sub_v2_L1_pseudo_only.json"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L1_pseudo_only.json: UTF-8 without BOM",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L1_pseudo_only.json: keys == test_images.csv (same order)",
+   "detail": "1392 vs 1392"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L1_pseudo_only.json: labels / quads / reasons valid",
+   "detail": "0 bad []"
+  },
+  {
+   "status": "INFO",
+   "name": "submission sub_v2_L1_pseudo_only.json: content",
+   "detail": "64043 objects {'solar_panel': 63673, 'crack': 41, 'hotspot': 329}"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L1_pseudo_only.json: official make_submission.py --check",
+   "detail": "['  物件        64043 個（solar_panel 63673、hotspot 329、crack 41）', '通過格式檢查只代表可以被正常評分，不代表分數高低。']"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L1_pseudo_only.json: SHA256SUMS.txt entry matches",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L2.json: exists",
+   "detail": "/home/joe/aicup/plan_v2/submissions/sub_v2_L2.json"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L2.json: UTF-8 without BOM",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L2.json: keys == test_images.csv (same order)",
+   "detail": "1392 vs 1392"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L2.json: labels / quads / reasons valid",
+   "detail": "0 bad []"
+  },
+  {
+   "status": "INFO",
+   "name": "submission sub_v2_L2.json: content",
+   "detail": "64043 objects {'solar_panel': 63658, 'crack': 41, 'hotspot': 344}"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L2.json: official make_submission.py --check",
+   "detail": "['  物件        64043 個（solar_panel 63658、hotspot 344、crack 41）', '通過格式檢查只代表可以被正常評分，不代表分數高低。']"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L2.json: SHA256SUMS.txt entry matches",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L3.json: exists",
+   "detail": "/home/joe/aicup/plan_v2/submissions/sub_v2_L3.json"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L3.json: UTF-8 without BOM",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L3.json: keys == test_images.csv (same order)",
+   "detail": "1392 vs 1392"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L3.json: labels / quads / reasons valid",
+   "detail": "0 bad []"
+  },
+  {
+   "status": "INFO",
+   "name": "submission sub_v2_L3.json: content",
+   "detail": "64123 objects {'solar_panel': 63738, 'crack': 41, 'hotspot': 344}"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L3.json: official make_submission.py --check",
+   "detail": "['  物件        64123 個（solar_panel 63738、hotspot 344、crack 41）', '通過格式檢查只代表可以被正常評分，不代表分數高低。']"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L3.json: SHA256SUMS.txt entry matches",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "configs/stage5_v2_params.json written",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "configs/stage5_v2_high_prec_params.json written",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "configs/stage5_v2_cliff_safe_params.json written",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "diagnostics/v2_full_report.md written",
+   "detail": "68952"
+  },
+  {
+   "status": "INFO",
+   "name": "probeC_gray protected set",
+   "detail": "179 hotspots (179 in a full run)"
+  },
+  {
+   "status": "PASS",
+   "name": "probeC_gray: 179 protected hotspots",
+   "detail": "179"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_primary: probeC_gray verbatim coverage 100 % (acceptance 5)",
+   "detail": "179/179 present"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_high_prec: probeC_gray verbatim coverage 100 % (acceptance 5)",
+   "detail": "179/179 present"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_cliff_safe: probeC_gray verbatim coverage 100 % (acceptance 5)",
+   "detail": "179/179 present"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L1_pseudo_only: probeC_gray verbatim coverage 100 % (acceptance 5)",
+   "detail": "179/179 present"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L2: probeC_gray verbatim coverage 100 % (acceptance 5)",
+   "detail": "179/179 present"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L3: probeC_gray verbatim coverage 100 % (acceptance 5)",
+   "detail": "179/179 present"
+  },
+  {
+   "status": "PASS",
+   "name": "diagnostics/stage5_v2_submit_stats.json: exists",
+   "detail": "/home/joe/aicup/plan_v2/diagnostics/stage5_v2_submit_stats.json"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_primary: cross-modal contradictions == 0 (acceptance 3)",
+   "detail": "[0.0]"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_primary: IR hedge rate <= 0.0 (non-verbatim hotspots)",
+   "detail": "[0.0, 0.0, 0.0]; hedge_n [0, 0, 0], eo_hedge_n [2]"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_primary: vlm_cover >= 1.0",
+   "detail": "[1.0, 1.0, 1.0]"
+  },
+  {
+   "status": "PASS",
+   "name": "test/stage5_pred_meta_primary: exists",
+   "detail": "/home/joe/aicup/plan_v2/test_preds/stage5_pred_meta_primary.parquet"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_primary: contradictions recomputed from the meta table == 0",
+   "detail": "0 of 0 xm_e hotspots emit a hotspot_1 sentence"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_primary: every hotspot cluster has >= 1 emitted sentence over IR",
+   "detail": "per cluster {'hotspot_1': 235, 'hotspot_0': 94, 'hotspot_3': 10, 'hotspot_2': 5}"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_high_prec: cross-modal contradictions == 0 (acceptance 3)",
+   "detail": "[0.0]"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_high_prec: IR hedge rate <= 0.0 (non-verbatim hotspots)",
+   "detail": "[0.0, 0.0, 0.0]; hedge_n [0, 0, 0], eo_hedge_n [2]"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_high_prec: vlm_cover >= 1.0",
+   "detail": "[1.0, 1.0, 1.0]"
+  },
+  {
+   "status": "PASS",
+   "name": "test/stage5_pred_meta_high_prec: exists",
+   "detail": "/home/joe/aicup/plan_v2/test_preds/stage5_pred_meta_high_prec.parquet"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_high_prec: contradictions recomputed from the meta table == 0",
+   "detail": "0 of 0 xm_e hotspots emit a hotspot_1 sentence"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_high_prec: every hotspot cluster has >= 1 emitted sentence over IR",
+   "detail": "per cluster {'hotspot_1': 187, 'hotspot_0': 94, 'hotspot_3': 10, 'hotspot_2': 2}"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_cliff_safe: cross-modal contradictions == 0 (acceptance 3)",
+   "detail": "[0.0]"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_cliff_safe: IR hedge rate <= 0.0 (non-verbatim hotspots)",
+   "detail": "[0.0, 0.0, 0.0]; hedge_n [0, 0, 0], eo_hedge_n [2]"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_cliff_safe: vlm_cover >= 1.0",
+   "detail": "[1.0, 1.0, 1.0]"
+  },
+  {
+   "status": "PASS",
+   "name": "test/stage5_pred_meta_cliff_safe: exists",
+   "detail": "/home/joe/aicup/plan_v2/test_preds/stage5_pred_meta_cliff_safe.parquet"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_cliff_safe: contradictions recomputed from the meta table == 0",
+   "detail": "0 of 3 xm_e hotspots emit a hotspot_1 sentence"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_cliff_safe: every hotspot cluster has >= 1 emitted sentence over IR",
+   "detail": "per cluster {'hotspot_1': 462, 'hotspot_0': 105, 'hotspot_3': 11, 'hotspot_2': 5}"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L1_pseudo_only: cross-modal contradictions == 0 (acceptance 3)",
+   "detail": "[0.0]"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L1_pseudo_only: IR hedge rate <= 0.0 (non-verbatim hotspots)",
+   "detail": "[0.0, 0.0, 0.0]; hedge_n [0, 0, 0], eo_hedge_n [0]"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L1_pseudo_only: vlm_cover >= 1.0",
+   "detail": "[1.0, 1.0, 1.0]"
+  },
+  {
+   "status": "PASS",
+   "name": "test/stage5_pred_meta_L1_pseudo_only: exists",
+   "detail": "/home/joe/aicup/plan_v2/test_preds/stage5_pred_meta_L1_pseudo_only.parquet"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L1_pseudo_only: contradictions recomputed from the meta table == 0",
+   "detail": "0 of 0 xm_e hotspots emit a hotspot_1 sentence"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L1_pseudo_only: every hotspot cluster has >= 1 emitted sentence over IR",
+   "detail": "per cluster {'hotspot_1': 224, 'hotspot_0': 94, 'hotspot_3': 10, 'hotspot_2': 1}"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L2: cross-modal contradictions == 0 (acceptance 3)",
+   "detail": "[0.0]"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L2: IR hedge rate <= 0.0 (non-verbatim hotspots)",
+   "detail": "[0.0, 0.0, 0.0]; hedge_n [0, 0, 0], eo_hedge_n [0]"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L2: vlm_cover >= 1.0",
+   "detail": "[1.0, 1.0, 1.0]"
+  },
+  {
+   "status": "PASS",
+   "name": "test/stage5_pred_meta_L2: exists",
+   "detail": "/home/joe/aicup/plan_v2/test_preds/stage5_pred_meta_L2.parquet"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L2: contradictions recomputed from the meta table == 0",
+   "detail": "0 of 0 xm_e hotspots emit a hotspot_1 sentence"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L2: every hotspot cluster has >= 1 emitted sentence over IR",
+   "detail": "per cluster {'hotspot_1': 235, 'hotspot_0': 94, 'hotspot_3': 10, 'hotspot_2': 5}"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L3: cross-modal contradictions == 0 (acceptance 3)",
+   "detail": "[0.0]"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L3: IR hedge rate <= 0.0 (non-verbatim hotspots)",
+   "detail": "[0.0, 0.0, 0.0]; hedge_n [0, 0, 0], eo_hedge_n [0]"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L3: vlm_cover >= 1.0",
+   "detail": "[1.0, 1.0, 1.0]"
+  },
+  {
+   "status": "PASS",
+   "name": "test/stage5_pred_meta_L3: exists",
+   "detail": "/home/joe/aicup/plan_v2/test_preds/stage5_pred_meta_L3.parquet"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L3: contradictions recomputed from the meta table == 0",
+   "detail": "0 of 0 xm_e hotspots emit a hotspot_1 sentence"
+  },
+  {
+   "status": "PASS",
+   "name": "submission sub_v2_L3: every hotspot cluster has >= 1 emitted sentence over IR",
+   "detail": "per cluster {'hotspot_1': 235, 'hotspot_0': 94, 'hotspot_3': 10, 'hotspot_2': 5}"
+  },
+  {
+   "status": "PASS",
+   "name": "v1_vs_v2_test_audit/named.json: exists",
+   "detail": "/home/joe/aicup/plan_v2/diagnostics/v1_vs_v2_test_audit/named.json"
+  },
+  {
+   "status": "PASS",
+   "name": "primary IR_pseudo hotspot count inside [88, 1090] (acceptance 1)",
+   "detail": "150"
+  },
+  {
+   "status": "PASS",
+   "name": "sub_v2_primary: test_612 must_hit (acceptance 2)",
+   "detail": "2 hotspots"
+  },
+  {
+   "status": "PASS",
+   "name": "sub_v2_primary: test_147 must_hit (acceptance 2)",
+   "detail": "1 hotspots"
+  },
+  {
+   "status": "PASS",
+   "name": "sub_v2_primary: test_413 must_be_empty (acceptance 2)",
+   "detail": "0 hotspots"
+  },
+  {
+   "status": "WARN",
+   "name": "sub_v2_primary: test_017 warn_only (acceptance 2)",
+   "detail": "0 hotspots"
+  },
+  {
+   "status": "PASS",
+   "name": "sub_v2_high_prec: test_612 must_hit (acceptance 2)",
+   "detail": "2 hotspots"
+  },
+  {
+   "status": "PASS",
+   "name": "sub_v2_high_prec: test_147 must_hit (acceptance 2)",
+   "detail": "1 hotspots"
+  },
+  {
+   "status": "PASS",
+   "name": "sub_v2_high_prec: test_413 must_be_empty (acceptance 2)",
+   "detail": "0 hotspots"
+  },
+  {
+   "status": "WARN",
+   "name": "sub_v2_high_prec: test_017 warn_only (acceptance 2)",
+   "detail": "0 hotspots"
+  },
+  {
+   "status": "PASS",
+   "name": "sub_v2_cliff_safe: test_612 must_hit (acceptance 2)",
+   "detail": "2 hotspots"
+  },
+  {
+   "status": "PASS",
+   "name": "sub_v2_cliff_safe: test_147 must_hit (acceptance 2)",
+   "detail": "2 hotspots"
+  },
+  {
+   "status": "PASS",
+   "name": "sub_v2_cliff_safe: test_413 must_be_empty (acceptance 2)",
+   "detail": "0 hotspots"
+  },
+  {
+   "status": "WARN",
+   "name": "sub_v2_cliff_safe: test_017 warn_only (acceptance 2)",
+   "detail": "0 hotspots"
+  },
+  {
+   "status": "PASS",
+   "name": "sub_v2_L1_pseudo_only: test_612 must_hit (acceptance 2)",
+   "detail": "2 hotspots"
+  },
+  {
+   "status": "PASS",
+   "name": "sub_v2_L1_pseudo_only: test_147 must_hit (acceptance 2)",
+   "detail": "1 hotspots"
+  },
+  {
+   "status": "PASS",
+   "name": "sub_v2_L1_pseudo_only: test_413 must_be_empty (acceptance 2)",
+   "detail": "0 hotspots"
+  },
+  {
+   "status": "WARN",
+   "name": "sub_v2_L1_pseudo_only: test_017 warn_only (acceptance 2)",
+   "detail": "0 hotspots"
+  },
+  {
+   "status": "PASS",
+   "name": "sub_v2_L2: test_612 must_hit (acceptance 2)",
+   "detail": "2 hotspots"
+  },
+  {
+   "status": "PASS",
+   "name": "sub_v2_L2: test_147 must_hit (acceptance 2)",
+   "detail": "1 hotspots"
+  },
+  {
+   "status": "PASS",
+   "name": "sub_v2_L2: test_413 must_be_empty (acceptance 2)",
+   "detail": "0 hotspots"
+  },
+  {
+   "status": "WARN",
+   "name": "sub_v2_L2: test_017 warn_only (acceptance 2)",
+   "detail": "0 hotspots"
+  },
+  {
+   "status": "PASS",
+   "name": "sub_v2_L3: test_612 must_hit (acceptance 2)",
+   "detail": "2 hotspots"
+  },
+  {
+   "status": "PASS",
+   "name": "sub_v2_L3: test_147 must_hit (acceptance 2)",
+   "detail": "1 hotspots"
+  },
+  {
+   "status": "PASS",
+   "name": "sub_v2_L3: test_413 must_be_empty (acceptance 2)",
+   "detail": "0 hotspots"
+  },
+  {
+   "status": "WARN",
+   "name": "sub_v2_L3: test_017 warn_only (acceptance 2)",
+   "detail": "0 hotspots"
+  },
+  {
+   "status": "PASS",
+   "name": "diagnostics/v2_report_data.json: exists",
+   "detail": "/home/joe/aicup/plan_v2/diagnostics/v2_report_data.json"
+  },
+  {
+   "status": "PASS",
+   "name": "acceptance 4: EO corner_offset loss sum and mean corner_px below v1",
+   "detail": "{'corner_offset_v1': 1478.7389839346008, 'corner_offset_v2': 1456.5645365654286, 'corner_px_v1': 1.332412186428856, 'corner_px_v2': 1.2966111699565213, 'status': 'PASS', 'geom_src': 'consensus', 'geom_allowed': ['mean', 'consensus'], 'proxy_warnings': []}"
+  },
+  {
+   "status": "PASS",
+   "name": "STAGE_2.DONE",
+   "detail": "/home/joe/aicup/plan_v2/logs/STAGE_2.DONE"
+  },
+  {
+   "status": "PASS",
+   "name": "STAGE_3.DONE",
+   "detail": "/home/joe/aicup/plan_v2/logs/STAGE_3.DONE"
+  },
+  {
+   "status": "PASS",
+   "name": "STAGE_4.DONE",
+   "detail": "/home/joe/aicup/plan_v2/logs/STAGE_4.DONE"
+  },
+  {
+   "status": "PASS",
+   "name": "STAGE_5.DONE",
+   "detail": "/home/joe/aicup/plan_v2/logs/STAGE_5.DONE"
+  },
+  {
+   "status": "PASS",
+   "name": "write guard: no violation logged",
+   "detail": "/home/joe/aicup/plan_v2/logs/write_guard_violations.log"
+  },
+  {
+   "status": "PASS",
+   "name": "v1 manifest baseline exists",
+   "detail": "/home/joe/aicup/plan_v2/diagnostics/v1_tree_manifest.json"
+  },
+  {
+   "status": "PASS",
+   "name": "plan_v1 files read by v2 unchanged since 2026-11-19 20:00:53 (7152 files)",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "plan_v1/src/*.py hashes unchanged (36 files)",
+   "detail": ""
+  },
+  {
+   "status": "PASS",
+   "name": "plan_v1 warn scope unchanged",
+   "detail": "772 files"
+  }
+ ],
+ "table_rows": {
+  "oof/det_raw_polys": 331556,
+  "oof/r1/candidates": 28309,
+  "oof/candidates": 87839,
+  "test/det_raw_polys": 868424,
+  "test/r1/candidates": 32779,
+  "test/candidates": 74619,
+  "oof/crop_cls_probs": 171146,
+  "test/crop_cls_probs": 74619,
+  "oof/stage4_features": 7335,
+  "oof/stage4_clf_probs": 7335,
+  "oof/stage4_vlm_probs": 444,
+  "oof/reason_mbr": 8061,
+  "test/stage4_features": 3623,
+  "test/stage4_clf_probs": 3623,
+  "test/stage4_vlm_probs": 3623,
+  "test/reason_mbr": 3713
+ }
+}

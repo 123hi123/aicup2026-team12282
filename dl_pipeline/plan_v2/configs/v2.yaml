@@ -1,0 +1,404 @@
+# plan_v2 central configuration. Read ONLY through v2common.cfg() (never common.cfg(), which is pinned to v1.yaml).
+# Contract: plan_v2/src/SCHEMAS_V2.md (section numbers in comments refer to it).
+# Budgets are sized from MEASURED v1 timings on biglaptop (RTX 5090 Laptop 24 GB):
+#   IR YOLO11x-seg 1024 b4: 91 s/epoch on 1511 imgs (14.6 GB) | IR YOLO11x-obb 1024 b8: 67 s/epoch (19.8 GB)
+#   S3 IR convnext 5.3 min/fold, swin 17.2 min/fold, predict 13.7 min/fold | VLM infer 0.44 s/row/adapter
+seed: 2026
+n_folds: 5
+schedule: reduced            # reduced (~17.9 h, default) | full (faithful PLAN schedule, ~48 h); see `schedules:`
+
+# ------------------------------------------------------------------------------------------------ stage 0
+stage0:
+  folds:
+    atomic_unit: segment     # segment (0.12 complete-linkage segments of folds_v1 meta) -- never `unit`
+    restarts: 96
+    leak_weight: 6.0         # weight of the cut segment-link fraction in the fold objective (v1: 3.0 on units)
+    scene_cluster_thr: 0.12
+    scene_unit_thr: 0.06
+    scene_dup_thr: 0.02
+    scene_shift: 3
+    assert_same_segments_as_v1: true   # recomputed segment_of must equal folds_v1.json meta.segment_of, else use v1's
+    audit_thresholds: [0.03, 0.06, 0.12]
+  manifest:                  # v1 isolation manifest (section 4.3); __pycache__ is always skipped
+    fail_paths: [cache/masks, cache/ir_gray, cache/ir_thermal_norm, cache/ir_palette_info.json,
+                 cache/stage1_image_stats.parquet, cache/sentence_bank.json, cache/sentence_bank.npz,
+                 cache/bertscore_129x129.npz, cache/bertscore_hedges.npz, splits, configs]
+    fail_inherited_links: true      # + every file reachable through inherited/* (except the v1_cache catch-all)
+    hash_src_py: true               # sha256 of plan_v1/src/*.py -> FAIL on change
+    warn_dirs: [diagnostics, src/probes, logs, submissions, oof, test_preds, checkpoints]
+
+# ------------------------------------------------------------------------------------------------ stage 1
+stage1:
+  workers: 24
+  detrend:                   # v2_preproc.ir_detrend3 (section 5.2)
+    scale_min_vote: 0.75     # module size from inherited v1 IR candidates with f_vote >= this
+    scale_min_quads: 2       # fewer quads -> mask fallback (scale_src = mask)
+    scale_min_px: 6.0        # mask fallback clamp of short_med
+    scale_max_px: 320.0
+    comp_min_area: 20
+    comp_min_rel: 0.10
+    ch0_mode: raw            # raw = untouched gray (no global stretch on IR; team validation: full-image stretch
+                             # -0.10 hotspot F1, CLAHE -0.17) | align = quantile alignment with the keys below
+    q_lo: 10.0               # ch0 quantile alignment (ch0_mode: align only; lo/hi are still reported)
+    q_hi: 98.0
+    t_lo: 110.0
+    t_hi: 215.0
+    gain_min: 0.7
+    gain_max: 1.4
+    span_min: 8.0
+    sigma_mult: 1.0          # ch1 sigma = sigma_mult * short_med (module width). PLAN's 1.5-2 widths leaves the warm
+                             # zone in ch1 (test pseudo mm_std ratio 0.82 at 1.75 x short, 0.92 at 1.75 x long, 0.55 at 1.0)
+    sigma_min_px: 6.0
+    sigma_max_px: 320.0
+    iqr_floor: 2.0
+    s_norm_min: 8.0          # s_norm = clip(in-mask IQR / 1.349, min, max): gain-proportional, texture-independent
+    s_norm_max: 60.0
+    rise_scale: 40.0         # ch1 = 128 + rise_scale * R / s_norm   (test pseudo ch1_p999: 156 at 14, 196 at 36, ~204 at 40)
+    open_rel: 0.12           # ch2 opening diameter = open_rel * short_med, clipped to [3, open_max_px]
+    open_max_px: 5
+    gap_close_rel: 0.15      # ch2: closing diameter (inter-module gaps) = gap_close_rel * short_med in [3, gap_close_max_px]
+    gap_close_max_px: 9
+    tophat_rel: 0.90         # ch2 top-hat SE diameter = tophat_rel * short_med (>= 7, odd)
+    blob_scale: 36.0         # ch2 = blob_scale * TH / s_norm
+  agc:                       # v2_preproc.agc_sim (section 5.3); test pseudo: IQR 57, >=240 5.95 %, >=250 2.10 %
+    sat_level: 240
+    iqr_target: [45.0, 70.0] # contrast gain k = clip(U(iqr_target) / IQR, 1, k_max)
+    k_max: 3.5
+    median_target: [158.0, 180.0]   # the in-mask median is moved to U(median_target) (test pseudo: P10 160, P90 184);
+                             # null keeps the image median (train arrays: median 196 -> 14 % of the pixels saturate)
+    lo_knee_q: 0.25          # below this in-mask quantile the gain is k * U(lo_gain_ratio) (cold-tail compression)
+    lo_gain_ratio: [0.5, 0.8]
+    clip_frac: [0.035, 0.085]  # target in-mask fraction >= sat_level BEFORE the palette round trip (test: mean 0.0595)
+    knee_q: 0.75             # the saturation knee rescales only above this in-mask quantile
+    k2_min: 0.6              # knee slope range: < 1 pulls an over-saturated tail back to clip_frac
+    k2_max: 3.0
+    p_ironbow: 0.85
+    palettes: null           # null -> preproc.AUG_PALETTES
+    jpeg_quality: [60, 95]
+    eval_copy:               # the ONE deterministic AGC copy per train stem (view='agc')
+      p_ironbow: 1.0
+      p_clip: 1.0
+      seed_tag: 7
+    accept:                  # HARD gates of section 5.5
+      iqr_array: [50.0, 65.0]       # median iqr_post over eval copies with n_modules >= 28
+      frac240: [0.045, 0.075]
+      frac250: [0.012, 0.032]
+  thermal_v3:                # thermal_v3.PARAMS overrides (section 5.4)
+    knn_k: 9
+    knn_min_n: 3             # fewer neighbours -> all kNN z's = 0, v3_n_nb says so
+    mad_floor_abs: 1.0
+    mad_floor_rel: 0.04      # x image scale S_img
+    iqr_floor: 2.0
+    hot_ref_q: 99            # hot threshold = own median + median of the neighbours' (P99 - P50) + margin
+    hot_margin_abs: 2.0
+    hot_margin_rel: 0.25     # x S_img
+    hot_cap: 250.0
+    hot_z_mad_floor: 0.01
+    white_rgb: [240, 240, 180]
+    blob_min_px: 2
+    score_cols: [v3_d99_n, v3_zknn_d95, v3_hot_excess]      # -> the component levels u3_d99, u3_z95, u3_hot
+    level_cols: [v2_dself, v2_zknn, v3_zknn_d95, v3_hot_excess, v2_sat_frac]   # u3_raw = level of their mean level
+                             # (train GT modules, AUROC / exact / top-k: orig .995/.977/1.00, AGC copy .988/.921/.960;
+                             #  the mean of the three score_cols gave .981/.930/.966 and .966/.825/.905)
+  validate:                  # section 5.5
+    hard: true               # false -> HARD gates become WARN (not recommended)
+    n_roundtrip: 1046        # all train images
+    top_k: 2
+    array_min_modules: 28
+    amp_match_tol: 0.15      # train-agc arrays: ch1_p999 vs test pseudo, ch2_p99 vs their gray originals (HARD)
+    fallback_tol: 0.01       # AUTO fallback only when top-k recall of u3_raw < that of u_v2 - fallback_tol
+    ch1_p999_min: 200
+    sigma_rel_range: [0.9, 1.1]   # sigma_px / short_med
+    warm_ratio_max: 0.6      # detrend_effective iff median mm_std_post / mm_std_pre <= this (measured: 0.547)
+    accept_auc_pseudo: 0.985     # v3_score AUROC on the AGC copy; measured 0.988 (v2_score 0.984)
+    accept_topk_pseudo: 0.90     # top-k recall (max(h, top_k) rule) on the AGC copy; measured 0.960 (v2_score 0.969, u_v2 0.894)
+  vis_stems_test: [test_330, test_543, test_586, test_612, test_147, test_017, test_413]
+  vis_n_random: 24
+
+# ------------------------------------------------------------------------------------------------ stage 2
+stage2:
+  conf_raw: 0.01
+  nms_iou: 0.6
+  max_det: 500
+  tta_hflip: true
+  multi_label: true
+  ckpt_select: last
+  infer_batch: 16
+  post_workers: 8
+  branches:                  # branch -> architecture / input cache kind
+    seg:  {arch: seg, input: detrend3,  weights: yolo11x-seg.pt, imgsz: 1024, batch: 4, workers: 16, cache: ram}
+    obb:  {arch: obb, input: detrend3,  weights: yolo11x-obb.pt, imgsz: 1024, batch: 8, workers: 16, cache: ram}
+    obbg: {arch: obb, input: pure_gray, weights: yolo11x-obb.pt, imgsz: 1024, batch: 8, workers: 16, cache: ram}
+  r1:                        # round 1 (strict folds, no test data). Epochs come from schedules.<schedule>.r1
+    close_mosaic: {seg: 6, obb: 8, obbg: 6}
+    overrides: {}
+  r2:                        # round 2 (self-training). mode/epochs come from schedules.<schedule>.r2
+    close_mosaic: 2
+    finetune: {optimizer: AdamW, lr0: 2.0e-4, lrf: 0.1, warmup_epochs: 1.0, weight_decay: 5.0e-4,
+               warmup_bias_lr: 0.0}   # Ultralytics zeroes it only for optimizer=auto; its default 0.1 would start
+                                      # the bias / BN-bias groups of the converged round-1 model at 500 x lr0
+    overrides: {}
+  aug:
+    anomaly_oversample: 2    # the extra copy of every anomaly image is its AGC twin (not a plain duplicate)
+    agc_extra_imgs: 320      # AGC twins of further fold-train images (normal-weighted) -> ~45 % of the set is AGC (D17)
+    hotspot_paste_imgs: 120
+    paste_agc_p: 0.5
+    twin_p_clip: 0.85        # P(AGC clip) inside a twin; the rest is a plain colormap round trip
+    max_swaps: 3
+    vis_per_kind: 2
+    pl_gray_agc_p: 0.5       # round 2: extra AGC twin of a gray-domain pseudo-labelled test image
+  candidates:
+    fuse_iou: 0.5
+    min_score: 0.02
+    min_member_area: 1.0
+    eo_fallback_max: 0.01    # max share of EO images whose re-fusion does not reproduce v1 (FAIL above)
+    workers: 16
+  corner:                    # v2_corner.consensus (section 6.3); defaults used unless the study finds >= min_gain
+    rep_per_source: true
+    weight_pow: 1.0
+    arch_w: {seg: 1.0, obb: 1.0, obbg: 1.0}
+    trim_k: 2.5
+    trim_max_frac: 0.4
+    min_n_trim: 3
+    tau_floor_px: 0.35
+    tau_floor_rel: 0.004     # x sqrt(area)
+    min_iou_ref: 0.9
+    proxy_tol: 0.001         # test label-free proxy IoU of poly may be at most this below poly_mean
+    p5_drop_max: 0.02        # test P5 of IoU(poly, poly_mean) may be at most this below the OOF P5
+    study:
+      trim_k: [1.5, 2.5, 4.0, .inf]
+      weight_pow: [0.5, 1.0, 2.0]
+      arch_w_seg: [0.67, 1.0, 1.5]
+      min_gain: 0.0005       # mean r(g) gain over the defaults needed to replace them
+  edge_refine:               # v2_corner.edge_refine (section 6.3) -> candidates.poly_er
+    enable: true
+    max_px: 1.5
+    step_px: 0.25
+    inner_px: 2.0
+    outer_px: 0.5
+    end_trim: 0.10
+    lambda_px: 0.5
+    min_gain: 2.0
+    min_side_px: 8.0
+  pseudo:                    # s2v2_pseudo (section 6.4)
+    ready:
+      mask_iou: 0.97         # PLAN: 0.98; IR GT is 0.5-1 % larger than the mask -> 0.97 (Deviation D7)
+      mean_vote: 0.85
+      min_vote: 0.60
+      min_mask_frac: 0.5
+      amb_vote: [0.25, 0.60]
+    pos:
+      t_obb: 0.50
+      t_seg: 0.25
+      t_gray: 0.35
+      require_v0: {IR_pseudo: true, IR_gray: false}   # v0 cross-check (D18); v0_hit is always recorded
+      rank_max: 3
+      rank_rel: 0.05         # rank <= max(rank_max, ceil(rank_rel * n_modules))
+      z_min: 4.0             # on v3_zmax = max(v3_zknn_d99, v3_zknn_d95)
+      d95n_min: 0.5
+    neg:
+      probeb_iou: 0.5
+      t_det_max: 0.05
+      z_max: 1.5             # on v3_zmax AND v3_zknn_d90
+      hot_excess_max: 0.02
+    amb:                     # ambiguous modules are blacked out in the training image, not labelled
+      t_det: 0.25
+      u_min: 0.95
+      z99_min: 4.0
+      max_frac: 0.25         # image unusable for detectors when more than this share of its modules is amb
+      dilate_px: 1.0
+    max_images: 320
+    max_images_domain: {IR_gray: 160, IR_pseudo: 160}
+    min_images_pseudo: 40    # fewer used_det pseudo-colour images -> r2_skip (round 2 keeps round-1 weights)
+    hardneg_repeat: 2
+    min_pos_warn: 10
+    crossfit: true           # fold-k model trains only on pseudo-labelled test images with pl_fold != k
+    heldout_scoring: true    # anomaly features / classifier probabilities of a pseudo-labelled test image come from its held-out fold model only
+    vis_n: 40
+
+# ------------------------------------------------------------------------------------------------ stage 3
+stage3:
+  crop_size: 256
+  pad_frac: 0.0625
+  crop_workers: 16
+  archs:
+    convnext: {timm: convnext_large.fb_in22k_ft_in1k_384, input: 256, batch: 32}
+    swin: {timm: swin_large_patch4_window12_384.ms_in22k_ft_in1k, input: 384, batch: 16}
+  epochs: 6                  # overridden by schedules.<schedule>.s3
+  normals_per_epoch: 4000
+  anomaly_repeat: 4
+  hardneg_weight: 3.0
+  lr: 1.0e-4
+  head_lr_mult: 10.0
+  wd: 0.05
+  loss: focal
+  tab_drop: 0.40
+  tab_aux_weight: 0.3
+  ckpt_select: last
+  tta: [none, hflip]
+  aug:
+    p_rt: 0.5                # P(swap a gt/cand training row for its AGC-copy twin)
+    p_gt_jitter: 0.9
+    p_cand_jitter: 0.3
+  twin_iou: 0.5              # orig-view candidate <-> agc-view candidate twin matching
+  cand_pos_iou: 0.5
+  cand_amb_iou: 0.1
+  v2set: {min_vote: 0.25, min_fold_frac: 0.5, min_mask_frac: 0.5, nms_iou: 0.3, replace_iou: 0.3, verify: true}
+  pl:
+    use_hardneg: true
+    use_pos: true
+    pos_weight: 0.5
+    match_iou: 0.5
+  tab_hgb: {max_iter: 250, learning_rate: 0.06, max_leaf_nodes: 31, min_samples_leaf: 40, l2: 1.0, max_normals: 60000}
+  calibrate: platt           # per-domain cross-fitted Platt scaling -> p_*_cal
+  calib_min_pos: 30          # IR_pseudo Platt fit on array images only unless fewer positives than this
+  anchor_normals: 4000
+  emb_dim: 32
+
+# ------------------------------------------------------------------------------------------------ stage 4
+stage4:
+  pool:                      # union gate of the IR stage-4 rows (section 8.1)
+    t_det: 0.15
+    t_p_anom: 0.03
+    rank_max: 3
+  clf:
+    model: hgb
+    drop_features: [i_n_mod, i_n_mod_soft, pair_n_mod, pair_mod_ratio, g_log_area, g_log_long, g_log_short,
+                    g_rel_area, low_res_flag, ctx_rel_area, ctx_aspect, emb_, s3_, t_]
+    cand_weight: 0.5
+    twin_weight: 0.5
+    cand_min_iou: 0.5
+    ablations: [none, keep_emb, keep_count, no_pair]
+  xmodal:                    # cross-modal Bayesian correction (section 8.4)
+    level: image             # image (xm_e) | module (xm_e_mod, unvalidated centre matching)
+    match_tol: 0.08          # module level: max normalised centre distance (L-inf)
+    t_e: 0.5                 # paired EO image has a candidate with p_anom >= t_e -> e = 1
+    alpha: 1.0               # Laplace smoothing of P(e | cause)
+    w_e1: 0.5                # weight of log P(e=1 | c) when e = 1 (tempered: no LB evidence, probe D3)
+    w_e0: 0.0                # weight of log P(e=0 | c) when e = 0 (0 = one-directional)
+    max_abs_log: 4.0
+  vlm:                       # deep-merged over v1 stage4_vlm.vcfg() (crop_px, full_px, attn, ... come from v1)
+    mode: reuse_v1           # reuse_v1 (v1 LoRA adapters, test inference only) | retrain (strict-fold adapters, +2.9 h)
+    model: Qwen/Qwen2.5-VL-7B-Instruct
+    test_adapters: [0, 1]    # v1 adapter folds averaged on test rows (v1 used all 5)
+    infer_bs: 4
+    s_per_row: 0.49          # measured on v2 prompts (smoke S4_vlm_a0, bs 4, idle 5090: 0.485 s/row steady; v1 mix: 0.44)
+    infer_budget_h: 1.0      # per run over all test adapters; lowest-priority rows fall back to clf-only fusion
+    reuse_iou: 0.9           # v1 VLM test cache row reused for a v2 box with IoU >= this (same key)
+    b_max_leaky: 0.5         # cap of the VLM fusion exponent when it is fitted on leaky v1 OOF VLM probabilities
+    fill_max_rows: 1000      # S5_fill VLM cap (rows beyond it still get clf+xm reasons; ~17 min at 2 adapters)
+    tiebreak_margin: 0.0     # pinned: v1 SMOKE_DEFAULTS set 1.0 (2 extra forward passes per row, other probabilities)
+  mbr: {pool: all, blend: auto, criterion: mean_f1, lambdas: [0.0, 0.25, 0.5, 0.75, 1.0], cw_betas: [0.0, 0.5, 1.0]}
+
+# ------------------------------------------------------------------------------------------------ stage 5
+stage5:
+  workers: 20
+  search_rounds: 2
+  trials: {EO: 60, IR_gray: 150, IR_pseudo: 150}     # per round
+  refine_passes: 1
+  select_tol: 0.003
+  top_k_robust: 12
+  n_subsets: 20
+  subset_frac: 0.5
+  eo:
+    freeze_scores: true      # EO score weights / t_anom / t_keep frozen to inherited v1 values (leaky v1 OOF);
+                             # EO geom_src is fixed by consensus_EO.json (study + label-free test proxy)
+    search_keys: [snap_cov, snap_min_iou, snap_dil, snap_other, snap_span, off_px, off_rel, off_mask_px]
+  ir:
+    force_snap: true
+    snap_fallback_loss: 0.001      # snap is switched off in a domain only if it loses more than this
+  gate:                      # anti-veto consensus gate grid (section 9.3)
+    k: [2, 3]
+    t_det: [0.15, 0.25, 0.35, 0.5]
+    u_min: [0.90, 0.95, 0.98, 0.995]
+    tie_tol: 1.0e-4          # grid points within this of the best objective -> take the strictest
+  rescue:                    # dual-condition rescue grid (section 9.4)
+    z_min: [4.0, 6.0, 8.0, 12.0]   # on v3_zmax
+    d95n_min: [0.5, 0.75, 1.0, 1.5]
+    u_min: [0.95, 0.98, 0.99]      # on u3_d99
+    rank_max: [1, 2, 3]
+    det_min: [0.0, 0.02, 0.05]
+    min_nb: 3
+    accept: both             # both: objective AND subset p10 must improve (v1 rule)
+  objective:
+    w_gray: 496
+    w_pseudo: 200
+  pseudo_min_modules: 28     # IR_pseudo TIoU / Platt use agc images with >= this many modules (test pseudo: 28-112)
+  count_guard:               # test-count prior for IR_pseudo hotspots (Deviation D4); gate is tightened before t_anom
+    enable: true
+    range: {primary: [150, 700], high_prec: [100, 700], cliff_safe: [150, 900]}
+  cause_coverage:            # v1 enforce_cause_coverage on non-verbatim IR hotspots only (section 9.7)
+    variants: [cliff_safe]
+    min_per_cause: 1
+    min_p: 0.05
+  ladder:                    # one-change-per-upload files sub_v2_{L1_pseudo_only,L2,L3} (L4 = primary)
+    enable: true
+  variants:
+    high_prec: {max_loss: 0.02, gate: false, rescue: false}
+    cliff_safe: {max_loss: 0.02, gate: true, rescue: true, t_anom_span: 0.4, t_anom_step: 0.02}
+  guard:                     # s5v2_guard (section 9.6). probeC_gray is always VERBATIM (points + sentence)
+    iou: 0.5
+    cover: 0.5
+    primary: [probeC_gray, v1_primary_pseudo]
+    high_prec: [probeC_gray]
+    cliff_safe: [probeC_gray, v1_primary_pseudo, v2_probeC_rule, probeC_pseudo_supported]
+    v2_probeC_rule: {z: 8.0, rank: 2}
+    pseudo_supported_min: 0.15       # probeC pseudo hotspot kept when the matched v2 candidate has max detector anomaly feature >= this
+  audit:
+    named: {must_hit: [test_612, test_147], warn_only: [test_017], must_be_empty: [test_413], vis: [test_330, test_543, test_586]}
+    n_vis_random: 30
+  report: {n_worst: 40}
+
+# ------------------------------------------------------------------------------------------------ schedules
+schedules:
+  reduced:                   # default; sum of the run_v2.sh registry ~17.9 h (GPU ~16.2 h)
+    r1: {epochs: {seg: 20, obb: 26, obbg: 18}}
+    r2: {mode: finetune, epochs: {seg: 6, obb: 6, obbg: 6}}
+    s3: {epochs: 6, normals_per_epoch: 4000, swin_batch: 16}
+    vlm: {mode: reuse_v1, test_adapters: [0, 1]}
+  full:                      # faithful PLAN schedule (~48 h): v1 epochs, round 2 from scratch, VLM retrained on strict folds
+    r1: {epochs: {seg: 35, obb: 50, obbg: 50}}
+    r2: {mode: scratch, epochs: {seg: 35, obb: 50, obbg: 50}}
+    s3: {epochs: 8, normals_per_epoch: 6000, swin_batch: 24}
+    vlm: {mode: retrain, test_adapters: [0, 1, 2, 3, 4]}
+
+# ------------------------------------------------------------------------------------------------ run / check
+run:
+  gpu_lock: /tmp/aicup_gpu.lock
+  gpu_wait_mb: 1024
+  gpu_wait_max_min: {full: 30, smoke: 5}
+  retries: {full: 2, smoke: 1}
+  retry_wait_s: {full: 90, smoke: 20}
+  workers: 16
+check:
+  max_hedge_rate: 0.0              # IR non-verbatim hotspots only; WARN (FAIL with --strict)
+  min_vlm_cover: 1.0               # WARN below
+  pseudo_hotspots: [88, 1090]      # acceptance 1 (strictly between v1 primary and probeB)
+
+# ------------------------------------------------------------------------------------------------ smoke
+smoke:                       # deep-merged over the above when AICUP_SMOKE=1 (tree: ~/aicup/plan_v2_smoke)
+  smoke_fold_stems: 40       # every fold's train / val / test stem lists are cut to this many stems
+  smoke_folds: [0, 1]
+  stage2:
+    branches:
+      seg:  {imgsz: 512, batch: 4}
+      obb:  {imgsz: 512, batch: 8}
+      obbg: {imgsz: 512, batch: 8}
+    aug: {agc_extra_imgs: 8, hotspot_paste_imgs: 8}
+    pseudo: {max_images: 12, max_images_domain: {IR_gray: 6, IR_pseudo: 6}, vis_n: 4, min_images_pseudo: 0,
+             ready: {mask_iou: 0.80, mean_vote: 0.5, min_vote: 0.25}}
+    corner: {study: {trim_k: [2.5, .inf], weight_pow: [1.0], arch_w_seg: [1.0]}}
+  stage3: {epochs: 1, normals_per_epoch: 300, anchor_normals: 200, calib_min_pos: 5, tab_hgb: {max_iter: 20}}
+  stage4: {vlm: {test_adapters: [0], infer_budget_h: 0.03, fill_max_rows: 8}}
+  stage5: {trials: {EO: 6, IR_gray: 10, IR_pseudo: 10}, search_rounds: 1, n_subsets: 4, workers: 8,
+           gate: {k: [2], t_det: [0.25], u_min: [0.95]},
+           rescue: {z_min: [8.0], d95n_min: [0.75], u_min: [0.98], rank_max: [2], det_min: [0.0]},
+           # tiny ranges so the count-guard loop (tighten for primary / cliff_safe, loosen for high_prec) runs
+           # on real engine output in every smoke; the counts are those of ~10 pseudo-colour smoke images
+           count_guard: {enable: true, range: {primary: [4, 8], high_prec: [8, 20], cliff_safe: [10, 30]}}}
+  schedules:                 # only `reduced` exists in smoke; SMOKE + schedule=full raises (cfg() merges smoke
+    reduced:                 # BEFORE the schedule expansion, so these values are the ones applied)
+      r1: {epochs: {seg: 8, obb: 8, obbg: 8}}    # 1-epoch detectors emit noise only: no candidate, no ready image,
+      r2: {mode: finetune, epochs: {seg: 2, obb: 2, obbg: 2}}   # so the pl / held-out paths would never run in smoke
+      s3: {epochs: 1, normals_per_epoch: 300, swin_batch: 8}
+      vlm: {mode: reuse_v1, test_adapters: [0]}

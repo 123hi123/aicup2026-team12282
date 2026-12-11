@@ -1,0 +1,245 @@
+{
+ "time": "2026-11-19 20:00:53",
+ "segments_split_across_folds": "0/166",
+ "units_split": "0/340",
+ "fold_sizes": [
+  214,
+  206,
+  206,
+  217,
+  203
+ ],
+ "per_fold": {
+  "0": {
+   "images": 214,
+   "n_panel_eo": 3614,
+   "n_crack": 67,
+   "n_panel_ir": 3431,
+   "n_hotspot": 63,
+   "crack_imgs": 67,
+   "hot_imgs": 57,
+   "segments": 28,
+   "groups": {
+    "G01": 84,
+    "G02": 12,
+    "G03": 5,
+    "G04": 61,
+    "G05": 3,
+    "G07": 16,
+    "G10": 16,
+    "G11": 6,
+    "G12": 11
+   }
+  },
+  "1": {
+   "images": 206,
+   "n_panel_eo": 4298,
+   "n_crack": 90,
+   "n_panel_ir": 3429,
+   "n_hotspot": 69,
+   "crack_imgs": 46,
+   "hot_imgs": 65,
+   "segments": 38,
+   "groups": {
+    "G01": 60,
+    "G02": 20,
+    "G03": 4,
+    "G04": 63,
+    "G05": 4,
+    "G06": 4,
+    "G07": 12,
+    "G08": 7,
+    "G10": 15,
+    "G11": 13,
+    "G12": 4
+   }
+  },
+  "2": {
+   "images": 206,
+   "n_panel_eo": 3832,
+   "n_crack": 64,
+   "n_panel_ir": 3602,
+   "n_hotspot": 74,
+   "crack_imgs": 64,
+   "hot_imgs": 72,
+   "segments": 32,
+   "groups": {
+    "G01": 69,
+    "G03": 6,
+    "G04": 64,
+    "G05": 3,
+    "G07": 12,
+    "G09": 18,
+    "G10": 16,
+    "G11": 10,
+    "G12": 8
+   }
+  },
+  "3": {
+   "images": 217,
+   "n_panel_eo": 8130,
+   "n_crack": 67,
+   "n_panel_ir": 6322,
+   "n_hotspot": 112,
+   "crack_imgs": 39,
+   "hot_imgs": 110,
+   "segments": 34,
+   "groups": {
+    "G01": 51,
+    "G02": 75,
+    "G03": 4,
+    "G04": 60,
+    "G05": 1,
+    "G07": 9,
+    "G10": 12,
+    "G11": 5
+   }
+  },
+  "4": {
+   "images": 203,
+   "n_panel_eo": 9679,
+   "n_crack": 64,
+   "n_panel_ir": 9473,
+   "n_hotspot": 126,
+   "crack_imgs": 42,
+   "hot_imgs": 124,
+   "segments": 34,
+   "groups": {
+    "G01": 24,
+    "G02": 90,
+    "G03": 4,
+    "G04": 57,
+    "G07": 9,
+    "G10": 13,
+    "G11": 6
+   }
+  }
+ },
+ "cross_fold_pairs": {
+  "0.03": {
+   "v1": [
+    15,
+    2651
+   ],
+   "v2": [
+    2,
+    2651
+   ]
+  },
+  "0.06": {
+   "v1": [
+    624,
+    8272
+   ],
+   "v2": [
+    268,
+    8272
+   ]
+  },
+  "0.12": {
+   "v1": [
+    8898,
+    22872
+   ],
+   "v2": [
+    7162,
+    22872
+   ]
+  }
+ },
+ "cross_fold_pair_rate": {
+  "0.03": {
+   "v1": 0.0057,
+   "v2": 0.0008
+  },
+  "0.06": {
+   "v1": 0.0754,
+   "v2": 0.0324
+  },
+  "0.12": {
+   "v1": 0.389,
+   "v2": 0.3131
+  }
+ },
+ "single_link": {
+  "threshold": 0.12,
+  "n_components": 36,
+  "max_component_images": 294,
+  "components_split_by_strict_folds": 11,
+  "cross_fold_pairs_if_atomic": 0
+ },
+ "moved_from_v1": 787,
+ "hotspot_segments_per_fold": [
+  8,
+  7,
+  8,
+  7,
+  6
+ ],
+ "crack_segments_per_fold": [
+  8,
+  2,
+  3,
+  6,
+  7
+ ],
+ "cause_per_fold": {
+  "crack_0": [
+   40,
+   90,
+   63,
+   60,
+   57
+  ],
+  "crack_1": [
+   27,
+   0,
+   0,
+   3,
+   4
+  ],
+  "crack_2": [
+   0,
+   0,
+   1,
+   4,
+   3
+  ],
+  "hotspot_0": [
+   40,
+   45,
+   61,
+   30,
+   23
+  ],
+  "hotspot_1": [
+   12,
+   15,
+   6,
+   75,
+   89
+  ],
+  "hotspot_2": [
+   10,
+   8,
+   4,
+   5,
+   4
+  ],
+  "hotspot_3": [
+   1,
+   1,
+   3,
+   2,
+   10
+  ]
+ },
+ "single_fold_causes": [],
+ "acceptance": {
+  "rule": "cross-fold pair rate at D < 0.06 below v1's (WARN, not FAIL)",
+  "v1": 0.0754,
+  "v2": 0.0324,
+  "passed": true
+ },
+ "v1_segments_split_across_folds": "38/166"
+}

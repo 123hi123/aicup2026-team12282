@@ -1,0 +1,162 @@
+# v20 white-point hotspot selection on pseudo-colour test IR (docs/v20_hotspot/原理說明.md), training-free.
+# Every value below is the doc's own setting. Do NOT tune them (doc section 6). The few switches that the doc leaves
+# ambiguous are marked "ambiguity" and are evaluated by s6v20_validate.py against the doc's published numbers.
+# Override at run time with $AICUP_V20_SET (JSON object, deep-merged), e.g. AICUP_V20_SET='{"select": {"n": 900}}'.
+
+pseudo:                      # doc 2.1: pseudo-colour <=> mean(max(B,G,R) - min(B,G,R)) > 2.0 on int16 BGR
+  chroma_thr: 2.0
+
+palette:                     # doc 3.1 (test pseudo-colour images only, no labels)
+  fg_thr: 14                 # foreground: max(B,G,R) > 14
+  n_sample: 4000             # random fg pixels per image
+  seed: 0
+  sampling: global_rng       # ambiguity: global_rng = one np.random.default_rng(seed) over the images in key order,
+                             #            choice(n_fg, n_sample, replace=False); per_image_rng = a fresh rng per image
+  luma: [0.114, 0.587, 0.299]  # BT.601 weights in B, G, R order
+  n_bins: 64                 # equal-quantile luma bins, per-bin per-channel BGR median
+  binning: equal_count       # ambiguity: equal_count (sorted luma split in 64 equal parts) | quantile_edges
+  n_levels: 256              # linear interpolation of the 64 colours to 256 entries, 0 = coldest
+
+mask:                        # doc 3.3
+  erode_kernel: 5            # 5x5 square kernel, eroded once
+  erode_iter: 1
+  min_px: 30                 # fewer pixels after erosion -> unscored (ranked last)
+  vertex_round: round        # ambiguity: float polygon vertices -> int32 for cv2.fillPoly: round | trunc. The official
+                             # (v6) test boxes have integer vertices, the train GT boxes mostly not: on the doc-8.4
+                             # simulation round reproduces the doc (raw-gray peak AUC 0.965, mean(wpeak, wpeak_k) AP
+                             # 0.656), trunc does not (0.961, 0.647); see V20_validate (a). On cliff_safe's float
+                             # boxes the choice swaps ~54 of the 850 selected modules.
+
+features:                    # doc 3.4: P99.5(x[m]) - median(x[m]) (numpy default percentile interpolation)
+  q: 99.5
+
+neighbours:                  # doc 3.4 wpeak_k: robust z vs the nearest modules of the same image
+  k: 8
+  min_valid: 3               # fewer valid neighbours -> unscored
+  mad_scale: 1.4826
+  scale_floor: 1.0
+  distance: mean_vertex      # distance between the mean polygon-vertex coordinates
+  reading: scored_first      # ambiguity of "最近的 8 片模組（不含自己；忽略沒有分數的）":
+                             #   scored_first  = the 8 nearest among the scored modules (default)
+                             #   knn_then_drop = the 8 nearest of all modules, then the unscored ones are dropped
+
+select:                      # doc 4: global ranking over ALL pseudo-colour modules
+  n: 850
+  argsort_kind: quicksort    # pct(x) = argsort(argsort(x)) / n with numpy's default kind (ties: numpy's order)
+
+temporal:                    # doc 4.2: adjacent frames among pseudo-colour images only, add-only vote
+  search: all_test           # ambiguity of "只在偽彩色影像之間找": all_test = the near-duplicate search of doc 8.2
+                             # over all 696 test IR images, keeping its pseudo-pseudo pairs (it finds no pseudo-gray
+                             # pair); pseudo_only = the top-6 candidates are searched among the 200 pseudo-colour
+                             # images only (the more literal wording). all_test reproduces the doc's 288 pairs / 182
+                             # images far better (ours 294 / 181; pseudo_only 325 / 181) and its +143 adds about as
+                             # well (+139 vs +138): see diagnostics/v20_validation.md
+                             # (the vote uses the symmetric adjacency, K.adjacent_frames mode sym; the doc-8.5
+                             # consistency statistic is reproduced with each image's own edges, mode own)
+  thumb_wh: [48, 36]         # gray thumbnail (INTER_AREA), mean-subtracted, L2-normalised; correlation
+  top_k: 6                   # candidates per image
+  orb_features: 1500
+  min_matches: 40            # BFMatcher(NORM_HAMMING, crossCheck=True)
+  ransac_reproj: 4.0         # cv2.findHomography(..., RANSAC, 4.0)
+  min_inliers: 40
+  iou_same: 0.5              # transformed box vs adjacent-frame box: same module
+  mode: add                  # only solar_panel -> hotspot (hotspot votes > solar_panel votes)
+
+reasons:                     # sentences of NEWLY labelled hotspots (s6v20_select.py)
+  mode: doc                  # doc (default) = doc 4.1 literally: the most common hotspot sentence of the image in the
+                             #   base, else the fixed sentence (fixed_key); h2_priority (opt-in, NOT in the doc): first
+                             #   H2's reason of the same module (identical points, else IoU >= h2_iou), then as doc
+  h2_iou: 0.9                # h2_priority only
+  fixed_key: doc             # doc 4.1's sentence for images without a base hotspot
+  sentences:
+    doc: "推測係電池片內部微裂或接觸電阻上升，於運轉時形成異常溫升。"           # doc 4.1
+    h2_f1text: "推測可能因內部隱裂、電性異常或局部電阻增加，進而產生異常發熱。"   # H2's sentence (opt-in)
+
+sim:                         # doc 8.4 simulator on train gray (validation only)
+  groups: [G01, G02, G03, G04]
+  fg_thr: 14                 # fg = gray > 14; background stays black (0, 0, 0)
+  auto_level: [1, 99]        # per-image fg P1-P99 linear auto-level to 0..255
+  jpeg_quality: 95
+
+paths:                       # relative to the plan_v2 tree (V.V2) unless absolute; "V1:" = plan_v1 tree
+  base: submissions/sub_v2_cliff_safe.json
+  h2: submissions/sub_v2_H2_probeC_union_official.json
+  official: "V1:submissions/sub_v0_official_baseline.json"
+  probeC: "V1:submissions/sub_v1_probeC_irgray_v2.json"
+  out_replace: submissions/sub_v2_V20a_replace.json
+  out_union: submissions/sub_v2_V20b_union.json
+
+run:
+  workers: 12
+
+# ======================================================================================================================
+# CNR = colour-native white-point ranker (src/s6cnr_data.py / s6cnr_model.py / s6cnr_train.py / s6cnr_eval.py): a
+# GATED, TRAINED challenger of the v20 formula above. The doc (sections 6, 8.4) found that a classifier on these features
+# generalised WORSE across scenes, so CNR is adopted only if a pct-blend of v20 and CNR beats the v20 score on held-out
+# groups (gate G1, true labels) AND is not worse on the label-free test temporal consistency (gate G2). Otherwise the
+# formula stays and NO submission is written. None of the v20 keys above is read differently because of this section.
+# The GPU steps (C_logo_*, C_cf_*) refuse to start unless AICUP_CNR_TRAIN_APPROVED=1 (the user's explicit approval).
+cnr:
+  crop:                        # one module -> perspective-rectified crop, the quad's long side horizontal
+    out_hw: [96, 160]          # (H, W)
+    margin: 0.15               # context on every side, as a fraction of the module's own side length
+    w_rel_offset: 128          # channels: idx (K.index_image), w = min(B,G,R), w - median(w | eroded module) + 128 clipped
+  sim:                         # train IR GT modules rendered with the doc-8.4 simulator and the estimated test palette
+    groups: all                # all | list of groups (G01..G12)
+    n_train_copies: 4          # copy 0 = deterministic eval copy (exactly sim: above); copies 1..n = training copies
+    auto_level_lo: [0.5, 2.0]  # training copies: uniform per image and copy (doc: 1)
+    auto_level_hi: [98.0, 99.5]  #                (doc: 99)
+    jpeg_quality: [85, 95]     #                  integer uniform, inclusive (doc: 95)
+    seed: 2026
+  pl:                          # optional test-domain pseudo-labels from the v20 formula on paths.base's pseudo-colour boxes
+    enabled: true
+    n_pos: 250                 # positives: the top n_pos by v20 score ...
+    sel_n: 850                 # ... whose counterparts in adjacent frames, when they have any, are in the v20 top sel_n
+    temporal_rule: all         # all | any | majority (strictly more than half) of the counterparts
+    neg_pct_max: 0.5           # negatives: pct(v20 score) < 0.5 (sampled per epoch); everything else is ignored
+    exclude_unscored: true     # modules without v20 features (< 30 px) are never pseudo-labelled
+    in_logo: true              # LOGO runs may use all test pseudo-labels (label-free); cross-fit runs: other folds only
+  folds:                       # cross-fit folds over the 200 pseudo-colour test images
+    n: 5
+    adjacency: [all_test, pseudo_only]   # union of the verified pairs of both searches; connected components are atomic
+  tab:                         # optional tabular branch: domain percentiles pct(peak), pct(wpeak), pct(wpeak_k)
+    enabled: true              # (+ a presence flag); visual-only ablation = the same model with the input nulled
+    drop: 0.4                  # modality dropout: P(the whole tabular input of a training sample is nulled)
+    hidden: 32
+  model:
+    timm: convnext_small.fb_in1k   # pretrained weights from the offline HF cache (HF_HUB_OFFLINE=1)
+    pretrained: true
+    drop_path: 0.1
+    dropout: 0.2
+    norm_mean: [0.485, 0.456, 0.406]
+    norm_std: [0.229, 0.224, 0.225]
+  train:                       # fixed budget, last-epoch checkpoint, no model selection on any validation data
+    epochs: 12
+    batch: 64
+    lr: 1.0e-4
+    head_lr_mult: 10.0
+    wd: 0.05
+    warmup_frac: 0.05
+    min_lr_frac: 0.01
+    grad_clip: 1.0
+    sim_pos_repeat: 3          # balanced epoch: every simulated hotspot x3 (random training copy, random flips),
+    pl_pos_repeat: 2           # every pseudo-label positive x2,
+    neg_ratio: 1.0             # as many negatives as positive items,
+    neg_pl_frac: 0.5           # half of them drawn from the pseudo-label negatives (when pseudo-labels are used)
+    flips: true                # random horizontal / vertical flips
+    tta: [none, h, v, hv]      # inference: mean logit over these views
+    infer_batch: 256
+    seed: 2026
+    # GPU estimate basis: v2 measured convnext_large@256 b32 bf16 = 159 img/s train on this GPU (~21 TFLOPS effective);
+    # convnext_small@96x160 = 2.66 GFLOPs fwd (17x less) -> assume ~1,000 img/s train / ~3,000 img/s per inference view
+  runs:
+    logo_groups: [G01, G02, G03, G04]    # the groups with IR hotspots; one leave-one-group-out run each
+  gate:
+    blend_weights: [0.25, 0.5, 0.75]     # blend_w = (1 - w) * pct(v20) + w * pct(CNR), pct over the evaluated population
+    g1_min_ap_gain: 0.01       # G1: the best blend (max mean AP over the LOGO groups) needs mean AP >= v20 + 0.01 ...
+    g1_max_auc_loss: 0.005     # ... and worst-group AUC >= v20's - 0.005
+    g2_tops: [300, 600, 850, 1000]
+    g2_n: 850                  # G2: that blend's temporal consistency at N = 850 must not be below v20's
+    g2_rate: module_mean_rate  # module_mean_rate | module_any_rate | pair_rate (s6v20_validate.consistency)
+    n_select: 850
+  out: submissions/sub_v2_V20c_cnr.json  # written only when G1 and G2 both pass (replace procedure, blended ranking)

@@ -1,0 +1,26 @@
+Private 熱斑規則程式（private_rules.py）使用說明（2026-11-29）
+================================================================
+用途：Private 是新的測試圖，舊的清單（changes 資料夾）會失效。
+這支程式拿「任何一份上傳檔（例如隊友在新圖上的預測）+ 新測試圖」，自動重做 v57 的熱斑規則。
+只動熱斑和空的 solar_panel 框；裂紋、EO、原因句子都不動（程式最後會檢查句子一句不少）。
+
+規則
+  R1 灰階 IR：期刊亮點規則（hotspot_rules.py）判熱斑、上傳檔是 solar_panel → 改 hotspot
+  R2 彩色 IR：上傳檔是熱斑，但整片均勻（uniform_z < 0.64）且一致性模型百分位 < 0.5 → 降成 solar_panel
+      一致性模型只用訓練集答案訓練（新圖只用來估計調色盤），每次重訓約 6 分鐘（RTX 3070）
+  R3 solar_panel 框內 > 50% 是黑色遮罩 → 刪除
+
+用法（Windows，在 D:\project\private_pipeline）
+  D:\aicup_pv_baseline\.venv\Scripts\python.exe private_rules.py --base 新預測.json --root 新測試圖資料夾 --out 輸出.json
+  新測試圖資料夾底下要有 IR\image\*.jpg 和 EO\image\*.jpg（和現在 data\test 一樣的結構）
+  上傳檔的 key 要是 "test/IR/image/xxx.jpg" 這種格式（和現在一樣）
+  只開部分規則：--steps r1,r3      不跑模型（R2 跳過）：--no-model
+  需要：hotspot_rules.py（D:\project\熱斑觀念整理）、tools（D:\aicup_pv_baseline\tools）、torch + GPU（只有 R2）
+
+驗證（現在的 Public 測試圖，底檔 v46）
+  R1 新增 170、R3 刪除 30 → 和 v57 完全相同
+  R2 重訓模型後降級 95 個，全部在 v57 的 96 個之內（模型重訓有些微隨機差）
+
+注意
+  - 以上規則是否加分，要看 v57 在 Public 的熱斑分數；若某條扣分，用 --steps 拿掉它。
+  - 隊友的新預測要先跑完他自己的流程（含 V20a 彩色白點選法），再丟進這支程式。

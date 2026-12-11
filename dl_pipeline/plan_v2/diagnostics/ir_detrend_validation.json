@@ -1,0 +1,258 @@
+{
+ "time": "2026-11-22 15:38:14",
+ "limit": 0,
+ "inputs_hash": "38cbb4f6f7aba426",
+ "domains": {
+  "train_orig": {
+   "n": 1046,
+   "sigma_rel": {
+    "p10": 1.0,
+    "p50": 1.0,
+    "p90": 1.0,
+    "n": 1046
+   },
+   "s_norm": {
+    "p10": 14.8258,
+    "p50": 30.3929,
+    "p90": 45.96,
+    "n": 1046
+   },
+   "ch1_p999": {
+    "p10": 173.4915,
+    "p50": 202.9208,
+    "p90": 245.8705,
+    "n": 1046
+   },
+   "ch2_p99": {
+    "p10": 28.329,
+    "p50": 53.803,
+    "p90": 76.0836,
+    "n": 1046
+   },
+   "share_scale_src_mask": 0.0,
+   "share_sigma_at_max": 0.0,
+   "share_sigma_rel_in_range_quads": 1.0,
+   "mm_std_pre_p50": 18.5185,
+   "mm_std_post_p50": 8.7429,
+   "mm_std_ratio_p50": 0.4852
+  },
+  "train_agc": {
+   "n": 1046,
+   "sigma_rel": {
+    "p10": 1.0,
+    "p50": 1.0,
+    "p90": 1.0,
+    "n": 1046
+   },
+   "s_norm": {
+    "p10": 35.5819,
+    "p50": 43.7361,
+    "p90": 50.4077,
+    "n": 1046
+   },
+   "ch1_p999": {
+    "p10": 179.3362,
+    "p50": 198.0899,
+    "p90": 221.7942,
+    "n": 1046
+   },
+   "ch2_p99": {
+    "p10": 28.5926,
+    "p50": 63.3434,
+    "p90": 88.5348,
+    "n": 1046
+   },
+   "share_scale_src_mask": 0.0,
+   "share_sigma_at_max": 0.0,
+   "share_sigma_rel_in_range_quads": 1.0,
+   "mm_std_pre_p50": 29.8945,
+   "mm_std_post_p50": 13.1908,
+   "mm_std_ratio_p50": 0.4914
+  },
+  "test_gray": {
+   "n": 496,
+   "sigma_rel": {
+    "p10": 1.0,
+    "p50": 1.0,
+    "p90": 1.0,
+    "n": 496
+   },
+   "s_norm": {
+    "p10": 11.8606,
+    "p50": 26.6864,
+    "p90": 43.7361,
+    "n": 496
+   },
+   "ch1_p999": {
+    "p10": 171.9492,
+    "p50": 201.6827,
+    "p90": 241.188,
+    "n": 496
+   },
+   "ch2_p99": {
+    "p10": 28.3784,
+    "p50": 42.9654,
+    "p90": 67.45,
+    "n": 496
+   },
+   "share_scale_src_mask": 0.004,
+   "share_sigma_at_max": 0.0,
+   "share_sigma_rel_in_range_quads": 1.0,
+   "mm_std_pre_p50": 17.6942,
+   "mm_std_post_p50": 7.5789,
+   "mm_std_ratio_p50": 0.4627
+  },
+  "test_pseudo": {
+   "n": 200,
+   "sigma_rel": {
+    "p10": 1.0,
+    "p50": 1.0,
+    "p90": 1.0,
+    "n": 200
+   },
+   "s_norm": {
+    "p10": 32.6168,
+    "p50": 42.6242,
+    "p90": 53.3729,
+    "n": 200
+   },
+   "ch1_p999": {
+    "p10": 194.8464,
+    "p50": 203.6222,
+    "p90": 215.6374,
+    "n": 200
+   },
+   "ch2_p99": {
+    "p10": 48.564,
+    "p50": 58.9039,
+    "p90": 70.1595,
+    "n": 200
+   },
+   "share_scale_src_mask": 0.0,
+   "share_sigma_at_max": 0.0,
+   "share_sigma_rel_in_range_quads": 1.0,
+   "mm_std_pre_p50": 28.5812,
+   "mm_std_post_p50": 14.7789,
+   "mm_std_ratio_p50": 0.5473
+  }
+ },
+ "amplitude_match": {
+  "ch1_p999": {
+   "train_agc_array_p50": 190.2814,
+   "test_pseudo_p50": 203.6222,
+   "rel_diff": 0.0655
+  },
+  "ch2_p99_gain_invariance": {
+   "train_agc_array_p50": 30.3525,
+   "train_orig_array_p50": 30.3525,
+   "rel_diff": 0.0
+  },
+  "ch2_p99_content": {
+   "train_agc_array_p50": 30.3525,
+   "test_pseudo_p50": 58.9039,
+   "rel_diff": 0.4847
+  }
+ },
+ "warm_zone_test_pseudo": {
+  "mm_std_pre_p50": 28.5812,
+  "mm_std_post_p50": 14.7789,
+  "mm_std_ratio_p50": 0.5473,
+  "obb_hit_pct": 46.2242,
+  "n_obb_hit_modules": 1090,
+  "warm_ratio_max": 0.6,
+  "detrend_effective": true
+ },
+ "detrend_effective": true,
+ "params": {
+  "sigma_mult": 1.0,
+  "sigma_max_px": 320.0,
+  "rise_scale": 40.0,
+  "blob_scale": 36.0,
+  "s_norm_min": 8.0,
+  "s_norm_max": 60.0,
+  "open_max_px": 5,
+  "gap_close_rel": 0.15,
+  "tophat_rel": 0.9
+ },
+ "gates": [
+  {
+   "gate": "sigma (train_orig)",
+   "level": "WARN",
+   "ok": true,
+   "value": 1.0,
+   "rule": ">= 90 % of scale_src == quads images have sigma_rel (sigma_px / short_med) in [0.9, 1.1]",
+   "on_failure": "reported"
+  },
+  {
+   "gate": "sigma (train_agc)",
+   "level": "WARN",
+   "ok": true,
+   "value": 1.0,
+   "rule": ">= 90 % of scale_src == quads images have sigma_rel (sigma_px / short_med) in [0.9, 1.1]",
+   "on_failure": "reported"
+  },
+  {
+   "gate": "sigma (test_gray)",
+   "level": "WARN",
+   "ok": true,
+   "value": 1.0,
+   "rule": ">= 90 % of scale_src == quads images have sigma_rel (sigma_px / short_med) in [0.9, 1.1]",
+   "on_failure": "reported"
+  },
+  {
+   "gate": "sigma (test_pseudo)",
+   "level": "WARN",
+   "ok": true,
+   "value": 1.0,
+   "rule": ">= 90 % of scale_src == quads images have sigma_rel (sigma_px / short_med) in [0.9, 1.1]",
+   "on_failure": "reported"
+  },
+  {
+   "gate": "channel amplitude match",
+   "level": "HARD",
+   "ok": true,
+   "value": {
+    "ch1_p999": {
+     "train_agc_array_p50": 190.2814,
+     "test_pseudo_p50": 203.6222,
+     "rel_diff": 0.0655
+    },
+    "ch2_p99_gain_invariance": {
+     "train_agc_array_p50": 30.3525,
+     "train_orig_array_p50": 30.3525,
+     "rel_diff": 0.0
+    }
+   },
+   "rule": "train agc copies with n_modules >= 28: median ch1_p999 within 15% of the test-pseudo median AND median ch2_p99 within 15% of the median of their gray originals",
+   "on_failure": "tune stage1.detrend.s_norm_* / stage1.agc"
+  },
+  {
+   "gate": "ch2 content",
+   "level": "WARN",
+   "ok": false,
+   "value": {
+    "train_agc_array_p50": 30.3525,
+    "test_pseudo_p50": 58.9039,
+    "rel_diff": 0.4847
+   },
+   "rule": "median ch2_p99 of those copies within 15% of the test-pseudo median (scene texture, not gain)",
+   "on_failure": "reported"
+  },
+  {
+   "gate": "ch1 head-room",
+   "level": "WARN",
+   "ok": true,
+   "value": 203.6222,
+   "rule": "test pseudo median ch1_p999 >= 200",
+   "on_failure": "tune stage1.detrend.rise_scale"
+  },
+  {
+   "gate": "warm zone",
+   "level": "WARN",
+   "ok": true,
+   "value": 0.5473,
+   "rule": "test pseudo median mm_std_post / mm_std_pre <= 0.6",
+   "on_failure": "reported in v2_full_report.md (D16): NO downstream rule assumes ch1 removed the warm zone"
+  }
+ ]
+}

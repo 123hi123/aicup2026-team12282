@@ -1,0 +1,6077 @@
+{
+ "smoke": false,
+ "n_test_keys": 1392,
+ "n_run_keys": 1392,
+ "files": {
+  "primary": {
+   "path": "/home/joe/aicup/plan_v2/submissions/sub_v2_primary.json",
+   "kind": "variant",
+   "bytes": 6381997,
+   "sha256": "5a4ade3573069ab6f956f5e8854a0314a938a59ecceeb5e4c5a0b0d44a73c943",
+   "check": {
+    "returncode": 0,
+    "passed": true,
+    "tail": [
+     "格式檢查通過：評分程式會接受這個檔案。",
+     "  檔案大小    6.09 MB（上限 50 MB）",
+     "  影像        1392 / 1392 張",
+     "  物件        64113 個（solar_panel 63728、hotspot 344、crack 41）",
+     "通過格式檢查只代表可以被正常評分，不代表分數高低。"
+    ]
+   },
+   "objects": {
+    "n_images": 1392,
+    "n_images_nonempty": 1392,
+    "n_objects": 64113,
+    "objects_per_class": {
+     "solar_panel": 63728,
+     "crack": 41,
+     "hotspot": 344
+    },
+    "objects_per_modality_class": {
+     "EO:crack": 41,
+     "EO:solar_panel": 36313,
+     "IR:hotspot": 344,
+     "IR:solar_panel": 27415
+    },
+    "objects_per_image": {
+     "p50": 24.0,
+     "p90": 113.0,
+     "max": 154
+    },
+    "reason_cluster_hist": {
+     "crack": {
+      "crack_1": 25,
+      "crack_2": 16
+     },
+     "hotspot": {
+      "hotspot_0": 94,
+      "hotspot_1": 235,
+      "hotspot_2": 5,
+      "hotspot_3": 10
+     }
+    },
+    "n_distinct_reasons": {
+     "crack": 3,
+     "hotspot": 8
+    }
+   },
+   "domains": {
+    "EO": {
+     "images": 696,
+     "objects": 36354,
+     "panels": 36313,
+     "cracks": 41,
+     "eo_hedge_n": 2
+    },
+    "IR_gray": {
+     "images": 496,
+     "objects": 11417,
+     "panels": 11223,
+     "hotspots": 194,
+     "images_with_hotspot": 159,
+     "gate_n": 0,
+     "rescue_n": 0,
+     "guard_n": {},
+     "verbatim_n": 179,
+     "nonverbatim_n": 15,
+     "hedge_n": 0,
+     "hedge_rate": 0.0,
+     "vlm_cover": 1.0
+    },
+    "IR_pseudo": {
+     "images": 200,
+     "objects": 16342,
+     "panels": 16192,
+     "hotspots": 150,
+     "images_with_hotspot": 86,
+     "gate_n": 0,
+     "rescue_n": 0,
+     "guard_n": {
+      "v1_primary_pseudo": 32
+     },
+     "verbatim_n": 0,
+     "nonverbatim_n": 150,
+     "hedge_n": 0,
+     "hedge_rate": 0.0,
+     "vlm_cover": 1.0
+    }
+   },
+   "nonverbatim_hotspots": 165,
+   "hedge_n": 0,
+   "hedge_rate": 0.0,
+   "vlm_cover": 1.0,
+   "verbatim_n": 179,
+   "verbatim_h0_n": 88,
+   "eo_hedge_n": 2,
+   "contradictions": 0,
+   "xmc_n": 0,
+   "coverage_n": 0,
+   "reason_src_hist": {
+    "vlm+clf+xm": 165
+   },
+   "sentences_per_cluster": {
+    "hotspot_0": 94,
+    "hotspot_1": 235,
+    "hotspot_2": 5,
+    "hotspot_3": 10
+   },
+   "sentences_per_cluster_nonverbatim": {
+    "hotspot_0": 0,
+    "hotspot_1": 161,
+    "hotspot_2": 4,
+    "hotspot_3": 0
+   },
+   "non_bank_sentences": 0,
+   "clusters_missing": [],
+   "guard_coverage": {
+    "probeC_gray": {
+     "n": 179,
+     "n_covered": 179,
+     "n_verbatim": 179,
+     "n_missing": 0,
+     "missing": [],
+     "n_set": 179,
+     "n_absent": 0,
+     "verbatim_share": 1.0,
+     "covered_share": 1.0
+    },
+    "v1_primary_pseudo": {
+     "n": 87,
+     "n_covered": 87,
+     "n_verbatim": 0,
+     "n_missing": 0,
+     "missing": [],
+     "n_set": 87,
+     "n_absent": 0,
+     "verbatim_share": 0.0,
+     "covered_share": 1.0
+    },
+    "v2_probeC_rule": {
+     "n": 182,
+     "n_covered": 164,
+     "n_verbatim": 0,
+     "n_missing": 18,
+     "missing": [
+      {
+       "key": "test/IR/image/test_057.jpg",
+       "points": [
+        [
+         512.19,
+         0.0
+        ],
+        [
+         640.0,
+         0.23
+        ],
+        [
+         639.06,
+         219.92
+        ],
+        [
+         511.22,
+         219.35
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_094.jpg",
+       "points": [
+        [
+         374.36,
+         235.95
+        ],
+        [
+         390.35,
+         235.86
+        ],
+        [
+         390.57,
+         262.66
+        ],
+        [
+         374.72,
+         262.82
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_111.jpg",
+       "points": [
+        [
+         387.36,
+         269.04
+        ],
+        [
+         415.36,
+         268.91
+        ],
+        [
+         415.46,
+         285.73
+        ],
+        [
+         387.45,
+         285.87
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_194.jpg",
+       "points": [
+        [
+         482.12,
+         74.97
+        ],
+        [
+         545.85,
+         20.12
+        ],
+        [
+         639.14,
+         131.26
+        ],
+        [
+         573.51,
+         185.65
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_220.jpg",
+       "points": [
+        [
+         369.98,
+         235.94
+        ],
+        [
+         384.11,
+         235.87
+        ],
+        [
+         384.35,
+         259.19
+        ],
+        [
+         370.08,
+         259.51
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_220.jpg",
+       "points": [
+        [
+         369.0,
+         165.0
+        ],
+        [
+         382.0,
+         165.0
+        ],
+        [
+         382.0,
+         258.0
+        ],
+        [
+         369.0,
+         258.0
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_221.jpg",
+       "points": [
+        [
+         366.67,
+         237.1
+        ],
+        [
+         380.32,
+         236.98
+        ],
+        [
+         380.66,
+         257.1
+        ],
+        [
+         366.92,
+         257.38
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_221.jpg",
+       "points": [
+        [
+         368.0,
+         247.0
+        ],
+        [
+         381.06,
+         247.0
+        ],
+        [
+         379.95,
+         257.0
+        ],
+        [
+         368.0,
+         257.0
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_253.jpg",
+       "points": [
+        [
+         364.1,
+         194.37
+        ],
+        [
+         378.34,
+         194.24
+        ],
+        [
+         378.97,
+         255.89
+        ],
+        [
+         365.79,
+         256.62
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_358.jpg",
+       "points": [
+        [
+         365.58,
+         233.86
+        ],
+        [
+         379.35,
+         233.71
+        ],
+        [
+         379.65,
+         257.18
+        ],
+        [
+         366.14,
+         257.54
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_358.jpg",
+       "points": [
+        [
+         367.0,
+         244.0
+        ],
+        [
+         380.0,
+         244.0
+        ],
+        [
+         380.0,
+         257.0
+        ],
+        [
+         367.0,
+         257.0
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_364.jpg",
+       "points": [
+        [
+         151.15,
+         168.43
+        ],
+        [
+         178.04,
+         164.14
+        ],
+        [
+         183.84,
+         198.27
+        ],
+        [
+         156.96,
+         202.56
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_482.jpg",
+       "points": [
+        [
+         370.2,
+         206.2
+        ],
+        [
+         384.08,
+         206.1
+        ],
+        [
+         384.49,
+         261.72
+        ],
+        [
+         370.61,
+         261.83
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_537.jpg",
+       "points": [
+        [
+         364.71,
+         224.46
+        ],
+        [
+         379.93,
+         224.23
+        ],
+        [
+         380.61,
+         267.44
+        ],
+        [
+         365.39,
+         267.67
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_537.jpg",
+       "points": [
+        [
+         364.95,
+         235.2
+        ],
+        [
+         378.52,
+         235.02
+        ],
+        [
+         379.12,
+         256.38
+        ],
+        [
+         365.71,
+         256.56
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_550.jpg",
+       "points": [
+        [
+         367.0,
+         213.0
+        ],
+        [
+         380.0,
+         213.0
+        ],
+        [
+         380.0,
+         262.0
+        ],
+        [
+         367.0,
+         262.0
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_556.jpg",
+       "points": [
+        [
+         365.91,
+         235.12
+        ],
+        [
+         377.02,
+         235.07
+        ],
+        [
+         376.95,
+         254.89
+        ],
+        [
+         365.94,
+         255.02
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_556.jpg",
+       "points": [
+        [
+         366.0,
+         236.0
+        ],
+        [
+         390.0,
+         236.0
+        ],
+        [
+         390.0,
+         255.0
+        ],
+        [
+         366.0,
+         255.0
+        ]
+       ]
+      }
+     ],
+     "n_set": 182,
+     "n_absent": 0,
+     "verbatim_share": 0.0,
+     "covered_share": 0.9010989010989011
+    },
+    "probeC_pseudo_supported": {
+     "n": 219,
+     "n_covered": 94,
+     "n_verbatim": 0,
+     "n_missing": 125,
+     "missing": [
+      {
+       "key": "test/IR/image/test_001.jpg",
+       "points": [
+        [
+         275.01,
+         159.76
+        ],
+        [
+         311.76,
+         159.71
+        ],
+        [
+         311.81,
+         221.42
+        ],
+        [
+         275.28,
+         221.7
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_002.jpg",
+       "points": [
+        [
+         573.42,
+         214.41
+        ],
+        [
+         607.58,
+         214.42
+        ],
+        [
+         607.76,
+         273.69
+        ],
+        [
+         573.6,
+         274.23
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_013.jpg",
+       "points": [
+        [
+         42.47,
+         258.34
+        ],
+        [
+         79.77,
+         258.18
+        ],
+        [
+         80.07,
+         319.28
+        ],
+        [
+         43.32,
+         320.04
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         162.49,
+         252.12
+        ],
+        [
+         199.03,
+         251.92
+        ],
+        [
+         199.46,
+         313.03
+        ],
+        [
+         162.67,
+         313.47
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         344.59,
+         251.76
+        ],
+        [
+         381.12,
+         251.63
+        ],
+        [
+         381.34,
+         312.68
+        ],
+        [
+         344.86,
+         313.11
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         344.58,
+         313.64
+        ],
+        [
+         381.41,
+         313.56
+        ],
+        [
+         381.57,
+         374.01
+        ],
+        [
+         345.04,
+         375.1
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         344.42,
+         189.96
+        ],
+        [
+         380.76,
+         189.73
+        ],
+        [
+         381.28,
+         250.84
+        ],
+        [
+         344.56,
+         251.25
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         381.35,
+         66.6
+        ],
+        [
+         417.62,
+         66.38
+        ],
+        [
+         418.1,
+         127.13
+        ],
+        [
+         381.77,
+         127.59
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         417.92,
+         66.59
+        ],
+        [
+         456.48,
+         66.48
+        ],
+        [
+         456.58,
+         127.1
+        ],
+        [
+         418.7,
+         127.34
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_053.jpg",
+       "points": [
+        [
+         144.66,
+         26.94
+        ],
+        [
+         181.33,
+         26.91
+        ],
+        [
+         181.69,
+         88.13
+        ],
+        [
+         144.71,
+         88.36
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_065.jpg",
+       "points": [
+        [
+         253.34,
+         306.78
+        ],
+        [
+         290.31,
+         306.66
+        ],
+        [
+         290.62,
+         368.76
+        ],
+        [
+         253.52,
+         368.97
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_068.jpg",
+       "points": [
+        [
+         117.11,
+         139.1
+        ],
+        [
+         153.94,
+         139.03
+        ],
+        [
+         154.42,
+         200.54
+        ],
+        [
+         117.39,
+         200.75
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_068.jpg",
+       "points": [
+        [
+         80.16,
+         139.21
+        ],
+        [
+         116.38,
+         139.14
+        ],
+        [
+         116.63,
+         200.99
+        ],
+        [
+         80.37,
+         201.14
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_069.jpg",
+       "points": [
+        [
+         482.56,
+         451.67
+        ],
+        [
+         518.85,
+         451.66
+        ],
+        [
+         518.42,
+         511.04
+        ],
+        [
+         482.49,
+         511.02
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_082.jpg",
+       "points": [
+        [
+         179.22,
+         42.98
+        ],
+        [
+         214.84,
+         43.05
+        ],
+        [
+         214.94,
+         103.03
+        ],
+        [
+         179.53,
+         102.81
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_082.jpg",
+       "points": [
+        [
+         536.77,
+         41.52
+        ],
+        [
+         570.89,
+         41.51
+        ],
+        [
+         570.97,
+         102.85
+        ],
+        [
+         537.37,
+         102.55
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_088.jpg",
+       "points": [
+        [
+         146.27,
+         300.62
+        ],
+        [
+         183.35,
+         300.53
+        ],
+        [
+         183.55,
+         361.42
+        ],
+        [
+         146.82,
+         361.69
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_088.jpg",
+       "points": [
+        [
+         506.38,
+         298.19
+        ],
+        [
+         541.5,
+         297.88
+        ],
+        [
+         541.88,
+         357.1
+        ],
+        [
+         506.78,
+         357.31
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_096.jpg",
+       "points": [
+        [
+         413.22,
+         339.91
+        ],
+        [
+         451.56,
+         339.9
+        ],
+        [
+         451.58,
+         399.07
+        ],
+        [
+         413.35,
+         399.24
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_098.jpg",
+       "points": [
+        [
+         604.86,
+         263.93
+        ],
+        [
+         639.83,
+         264.0
+        ],
+        [
+         639.79,
+         322.64
+        ],
+        [
+         604.84,
+         322.61
+        ]
+       ]
+      }
+     ],
+     "n_set": 219,
+     "n_absent": 0,
+     "verbatim_share": 0.0,
+     "covered_share": 0.4292237442922374
+    }
+   },
+   "count_guard": {
+    "enabled": true,
+    "range": [
+     150,
+     700
+    ],
+    "before": 143,
+    "after": 150,
+    "steps": [
+     {
+      "param": "t_anom",
+      "value": 0.31,
+      "n": 150
+     }
+    ],
+    "count_guard_unreachable": false,
+    "params_after": {
+     "g_u": 0.995,
+     "g_t_det": 0.5,
+     "g_k": 3,
+     "gate": true,
+     "rescue": false,
+     "t_anom": 0.31
+    }
+   },
+   "plan": {
+    "name": "primary",
+    "kind": "variant",
+    "sets": [
+     "probeC_gray",
+     "v1_primary_pseudo"
+    ],
+    "guard": {
+     "probeC_gray": {
+      "n": 179,
+      "n_added": 179,
+      "n_removed": 179,
+      "removed_by_label": {
+       "solar_panel": 110,
+       "hotspot": 69
+      },
+      "n_absent_keys": 0
+     },
+     "v1_primary_pseudo": {
+      "n": 87,
+      "covered": 49,
+      "relabel": 38,
+      "append": 0,
+      "n_absent_keys": 0
+     }
+    },
+    "guard_ir_pseudo_after_count_guard": {
+     "probeC_gray": {
+      "n": 179,
+      "n_added": 0,
+      "n_removed": 0,
+      "removed_by_label": {},
+      "n_absent_keys": 156
+     },
+     "v1_primary_pseudo": {
+      "n": 87,
+      "covered": 55,
+      "relabel": 32,
+      "append": 0,
+      "n_absent_keys": 0
+     }
+    },
+    "params_meta": {
+     "variant": "primary",
+     "text_score": "mean3",
+     "objective": {
+      "A": 0.9753981983339377,
+      "B": 0.9674967881620256,
+      "B_all": 0.9672723086677273,
+      "mix": 0.9731276781695952
+     },
+     "guard": {
+      "A": true,
+      "B": true
+     },
+     "subset_p10": {
+      "A": 0.9695502188195634,
+      "B": 0.9599931977461047,
+      "mix": 0.9676829963649607
+     },
+     "eo_oof_leaky_v1": true,
+     "eo_frozen_to_v1": true,
+     "vlm_oof_leaky": true,
+     "array": {
+      "array_min": 28,
+      "n_pseudo": 1046,
+      "n_array": 263,
+      "active": true,
+      "why": null,
+      "n_array_hotspot_gt": 193
+     },
+     "folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "smoke": false,
+     "fingerprints": {
+      "state": "0af4faaff7d8919a",
+      "cand": {
+       "path": "/home/joe/aicup/plan_v2/oof/candidates.parquet",
+       "mtime_ns": 1795384298034355123
+      },
+      "cls": {
+       "path": "/home/joe/aicup/plan_v2/oof/crop_cls_probs.parquet",
+       "mtime_ns": 1795397841475008582
+      },
+      "rsn": {
+       "path": "/home/joe/aicup/plan_v2/oof/reason_mbr.parquet",
+       "mtime_ns": 1795400494789746448
+      },
+      "consensus_EO": {
+       "path": "/home/joe/aicup/plan_v2/checkpoints/corner_refiner/consensus_EO.json",
+       "mtime_ns": 1795384213559760173
+      },
+      "consensus_IR": {
+       "path": "/home/joe/aicup/plan_v2/checkpoints/corner_refiner/consensus_IR.json",
+       "mtime_ns": 1795384289272163250
+      }
+     },
+     "created": "2026-11-23 10:46:26"
+    }
+   },
+   "write": {
+    "reasons": {
+     "n": 165,
+     "from_row": 165,
+     "fallback": 0,
+     "by_src": {
+      "vlm+clf+xm": 165
+     }
+    },
+    "xmc_rewrites": 0
+   },
+   "warnings": []
+  },
+  "high_prec": {
+   "path": "/home/joe/aicup/plan_v2/submissions/sub_v2_high_prec.json",
+   "kind": "variant",
+   "bytes": 6376897,
+   "sha256": "8f19d591cb6fbb06e5b5f32321a28c82e1025f92b0792ae3796cbb71f3f7ff24",
+   "check": {
+    "returncode": 0,
+    "passed": true,
+    "tail": [
+     "格式檢查通過：評分程式會接受這個檔案。",
+     "  檔案大小    6.08 MB（上限 50 MB）",
+     "  影像        1392 / 1392 張",
+     "  物件        64113 個（solar_panel 63779、hotspot 293、crack 41）",
+     "通過格式檢查只代表可以被正常評分，不代表分數高低。"
+    ]
+   },
+   "objects": {
+    "n_images": 1392,
+    "n_images_nonempty": 1392,
+    "n_objects": 64113,
+    "objects_per_class": {
+     "solar_panel": 63779,
+     "crack": 41,
+     "hotspot": 293
+    },
+    "objects_per_modality_class": {
+     "EO:crack": 41,
+     "EO:solar_panel": 36313,
+     "IR:hotspot": 293,
+     "IR:solar_panel": 27466
+    },
+    "objects_per_image": {
+     "p50": 24.0,
+     "p90": 113.0,
+     "max": 154
+    },
+    "reason_cluster_hist": {
+     "crack": {
+      "crack_1": 25,
+      "crack_2": 16
+     },
+     "hotspot": {
+      "hotspot_0": 94,
+      "hotspot_1": 187,
+      "hotspot_2": 2,
+      "hotspot_3": 10
+     }
+    },
+    "n_distinct_reasons": {
+     "crack": 3,
+     "hotspot": 8
+    }
+   },
+   "domains": {
+    "EO": {
+     "images": 696,
+     "objects": 36354,
+     "panels": 36313,
+     "cracks": 41,
+     "eo_hedge_n": 2
+    },
+    "IR_gray": {
+     "images": 496,
+     "objects": 11417,
+     "panels": 11229,
+     "hotspots": 188,
+     "images_with_hotspot": 157,
+     "gate_n": 0,
+     "rescue_n": 0,
+     "guard_n": {},
+     "verbatim_n": 179,
+     "nonverbatim_n": 9,
+     "hedge_n": 0,
+     "hedge_rate": 0.0,
+     "vlm_cover": 1.0
+    },
+    "IR_pseudo": {
+     "images": 200,
+     "objects": 16342,
+     "panels": 16237,
+     "hotspots": 105,
+     "images_with_hotspot": 64,
+     "gate_n": 0,
+     "rescue_n": 0,
+     "guard_n": {},
+     "verbatim_n": 0,
+     "nonverbatim_n": 105,
+     "hedge_n": 0,
+     "hedge_rate": 0.0,
+     "vlm_cover": 1.0
+    }
+   },
+   "nonverbatim_hotspots": 114,
+   "hedge_n": 0,
+   "hedge_rate": 0.0,
+   "vlm_cover": 1.0,
+   "verbatim_n": 179,
+   "verbatim_h0_n": 88,
+   "eo_hedge_n": 2,
+   "contradictions": 0,
+   "xmc_n": 0,
+   "coverage_n": 0,
+   "reason_src_hist": {
+    "vlm+clf+xm": 114
+   },
+   "sentences_per_cluster": {
+    "hotspot_0": 94,
+    "hotspot_1": 187,
+    "hotspot_2": 2,
+    "hotspot_3": 10
+   },
+   "sentences_per_cluster_nonverbatim": {
+    "hotspot_0": 0,
+    "hotspot_1": 113,
+    "hotspot_2": 1,
+    "hotspot_3": 0
+   },
+   "non_bank_sentences": 0,
+   "clusters_missing": [],
+   "guard_coverage": {
+    "probeC_gray": {
+     "n": 179,
+     "n_covered": 179,
+     "n_verbatim": 179,
+     "n_missing": 0,
+     "missing": [],
+     "n_set": 179,
+     "n_absent": 0,
+     "verbatim_share": 1.0,
+     "covered_share": 1.0
+    },
+    "v1_primary_pseudo": {
+     "n": 87,
+     "n_covered": 49,
+     "n_verbatim": 0,
+     "n_missing": 38,
+     "missing": [
+      {
+       "key": "test/IR/image/test_041.jpg",
+       "points": [
+        [
+         170.09,
+         375.71
+        ],
+        [
+         205.93,
+         375.67
+        ],
+        [
+         205.99,
+         435.9
+        ],
+        [
+         170.39,
+         436.29
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_069.jpg",
+       "points": [
+        [
+         450.14,
+         84.22
+        ],
+        [
+         485.66,
+         84.19
+        ],
+        [
+         485.89,
+         145.1
+        ],
+        [
+         450.25,
+         145.27
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_082.jpg",
+       "points": [
+        [
+         501.16,
+         41.09
+        ],
+        [
+         536.6,
+         41.02
+        ],
+        [
+         536.76,
+         100.58
+        ],
+        [
+         501.37,
+         100.7
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_083.jpg",
+       "points": [
+        [
+         28.12,
+         338.37
+        ],
+        [
+         62.63,
+         338.33
+        ],
+        [
+         62.74,
+         396.75
+        ],
+        [
+         28.31,
+         397.0
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_128.jpg",
+       "points": [
+        [
+         502.75,
+         219.83
+        ],
+        [
+         538.39,
+         219.79
+        ],
+        [
+         538.48,
+         280.55
+        ],
+        [
+         503.06,
+         280.86
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_132.jpg",
+       "points": [
+        [
+         525.52,
+         334.05
+        ],
+        [
+         561.11,
+         334.0
+        ],
+        [
+         561.14,
+         392.93
+        ],
+        [
+         525.75,
+         393.29
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_149.jpg",
+       "points": [
+        [
+         281.51,
+         138.49
+        ],
+        [
+         318.82,
+         138.42
+        ],
+        [
+         318.91,
+         200.86
+        ],
+        [
+         281.61,
+         200.94
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_161.jpg",
+       "points": [
+        [
+         241.19,
+         426.52
+        ],
+        [
+         277.42,
+         426.49
+        ],
+        [
+         277.52,
+         487.76
+        ],
+        [
+         241.34,
+         487.85
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_165.jpg",
+       "points": [
+        [
+         572.64,
+         413.93
+        ],
+        [
+         608.25,
+         413.87
+        ],
+        [
+         608.45,
+         473.04
+        ],
+        [
+         572.66,
+         473.39
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_199.jpg",
+       "points": [
+        [
+         126.17,
+         134.95
+        ],
+        [
+         162.53,
+         134.94
+        ],
+        [
+         162.66,
+         195.27
+        ],
+        [
+         126.25,
+         195.34
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_199.jpg",
+       "points": [
+        [
+         238.47,
+         259.2
+        ],
+        [
+         275.59,
+         259.22
+        ],
+        [
+         275.56,
+         318.68
+        ],
+        [
+         238.61,
+         318.92
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_219.jpg",
+       "points": [
+        [
+         469.7,
+         107.32
+        ],
+        [
+         506.08,
+         107.09
+        ],
+        [
+         506.67,
+         168.3
+        ],
+        [
+         469.97,
+         168.48
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_233.jpg",
+       "points": [
+        [
+         147.48,
+         49.01
+        ],
+        [
+         184.66,
+         48.98
+        ],
+        [
+         184.79,
+         110.04
+        ],
+        [
+         147.66,
+         110.16
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_241.jpg",
+       "points": [
+        [
+         268.15,
+         403.73
+        ],
+        [
+         304.59,
+         403.69
+        ],
+        [
+         304.6,
+         462.79
+        ],
+        [
+         268.23,
+         462.76
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_242.jpg",
+       "points": [
+        [
+         342.82,
+         273.8
+        ],
+        [
+         380.04,
+         273.79
+        ],
+        [
+         380.06,
+         336.44
+        ],
+        [
+         343.01,
+         336.75
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_292.jpg",
+       "points": [
+        [
+         283.56,
+         266.25
+        ],
+        [
+         320.82,
+         266.26
+        ],
+        [
+         320.84,
+         330.61
+        ],
+        [
+         283.55,
+         330.62
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_327.jpg",
+       "points": [
+        [
+         447.6,
+         272.77
+        ],
+        [
+         484.85,
+         272.76
+        ],
+        [
+         484.79,
+         335.59
+        ],
+        [
+         447.68,
+         335.64
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_351.jpg",
+       "points": [
+        [
+         283.21,
+         310.6
+        ],
+        [
+         318.56,
+         310.56
+        ],
+        [
+         318.74,
+         368.1
+        ],
+        [
+         283.27,
+         368.13
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_357.jpg",
+       "points": [
+        [
+         483.7,
+         272.82
+        ],
+        [
+         521.78,
+         272.8
+        ],
+        [
+         521.82,
+         334.98
+        ],
+        [
+         483.78,
+         335.27
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_373.jpg",
+       "points": [
+        [
+         175.49,
+         243.32
+        ],
+        [
+         212.48,
+         243.31
+        ],
+        [
+         212.54,
+         304.24
+        ],
+        [
+         175.58,
+         304.46
+        ]
+       ]
+      }
+     ],
+     "n_set": 87,
+     "n_absent": 0,
+     "verbatim_share": 0.0,
+     "covered_share": 0.5632183908045977
+    },
+    "v2_probeC_rule": {
+     "n": 182,
+     "n_covered": 163,
+     "n_verbatim": 0,
+     "n_missing": 19,
+     "missing": [
+      {
+       "key": "test/IR/image/test_057.jpg",
+       "points": [
+        [
+         512.19,
+         0.0
+        ],
+        [
+         640.0,
+         0.23
+        ],
+        [
+         639.06,
+         219.92
+        ],
+        [
+         511.22,
+         219.35
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_094.jpg",
+       "points": [
+        [
+         374.36,
+         235.95
+        ],
+        [
+         390.35,
+         235.86
+        ],
+        [
+         390.57,
+         262.66
+        ],
+        [
+         374.72,
+         262.82
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_111.jpg",
+       "points": [
+        [
+         387.36,
+         269.04
+        ],
+        [
+         415.36,
+         268.91
+        ],
+        [
+         415.46,
+         285.73
+        ],
+        [
+         387.45,
+         285.87
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_194.jpg",
+       "points": [
+        [
+         482.12,
+         74.97
+        ],
+        [
+         545.85,
+         20.12
+        ],
+        [
+         639.14,
+         131.26
+        ],
+        [
+         573.51,
+         185.65
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_220.jpg",
+       "points": [
+        [
+         369.98,
+         235.94
+        ],
+        [
+         384.11,
+         235.87
+        ],
+        [
+         384.35,
+         259.19
+        ],
+        [
+         370.08,
+         259.51
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_220.jpg",
+       "points": [
+        [
+         369.0,
+         165.0
+        ],
+        [
+         382.0,
+         165.0
+        ],
+        [
+         382.0,
+         258.0
+        ],
+        [
+         369.0,
+         258.0
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_221.jpg",
+       "points": [
+        [
+         366.67,
+         237.1
+        ],
+        [
+         380.32,
+         236.98
+        ],
+        [
+         380.66,
+         257.1
+        ],
+        [
+         366.92,
+         257.38
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_221.jpg",
+       "points": [
+        [
+         368.0,
+         247.0
+        ],
+        [
+         381.06,
+         247.0
+        ],
+        [
+         379.95,
+         257.0
+        ],
+        [
+         368.0,
+         257.0
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_253.jpg",
+       "points": [
+        [
+         364.1,
+         194.37
+        ],
+        [
+         378.34,
+         194.24
+        ],
+        [
+         378.97,
+         255.89
+        ],
+        [
+         365.79,
+         256.62
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_358.jpg",
+       "points": [
+        [
+         365.58,
+         233.86
+        ],
+        [
+         379.35,
+         233.71
+        ],
+        [
+         379.65,
+         257.18
+        ],
+        [
+         366.14,
+         257.54
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_358.jpg",
+       "points": [
+        [
+         367.0,
+         244.0
+        ],
+        [
+         380.0,
+         244.0
+        ],
+        [
+         380.0,
+         257.0
+        ],
+        [
+         367.0,
+         257.0
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_364.jpg",
+       "points": [
+        [
+         151.15,
+         168.43
+        ],
+        [
+         178.04,
+         164.14
+        ],
+        [
+         183.84,
+         198.27
+        ],
+        [
+         156.96,
+         202.56
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_418.jpg",
+       "points": [
+        [
+         161.39,
+         184.6
+        ],
+        [
+         187.87,
+         184.4
+        ],
+        [
+         187.98,
+         200.77
+        ],
+        [
+         161.47,
+         200.9
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_482.jpg",
+       "points": [
+        [
+         370.2,
+         206.2
+        ],
+        [
+         384.08,
+         206.1
+        ],
+        [
+         384.49,
+         261.72
+        ],
+        [
+         370.61,
+         261.83
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_537.jpg",
+       "points": [
+        [
+         364.71,
+         224.46
+        ],
+        [
+         379.93,
+         224.23
+        ],
+        [
+         380.61,
+         267.44
+        ],
+        [
+         365.39,
+         267.67
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_537.jpg",
+       "points": [
+        [
+         364.95,
+         235.2
+        ],
+        [
+         378.52,
+         235.02
+        ],
+        [
+         379.12,
+         256.38
+        ],
+        [
+         365.71,
+         256.56
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_550.jpg",
+       "points": [
+        [
+         367.0,
+         213.0
+        ],
+        [
+         380.0,
+         213.0
+        ],
+        [
+         380.0,
+         262.0
+        ],
+        [
+         367.0,
+         262.0
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_556.jpg",
+       "points": [
+        [
+         365.91,
+         235.12
+        ],
+        [
+         377.02,
+         235.07
+        ],
+        [
+         376.95,
+         254.89
+        ],
+        [
+         365.94,
+         255.02
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_556.jpg",
+       "points": [
+        [
+         366.0,
+         236.0
+        ],
+        [
+         390.0,
+         236.0
+        ],
+        [
+         390.0,
+         255.0
+        ],
+        [
+         366.0,
+         255.0
+        ]
+       ]
+      }
+     ],
+     "n_set": 182,
+     "n_absent": 0,
+     "verbatim_share": 0.0,
+     "covered_share": 0.8956043956043956
+    },
+    "probeC_pseudo_supported": {
+     "n": 219,
+     "n_covered": 77,
+     "n_verbatim": 0,
+     "n_missing": 142,
+     "missing": [
+      {
+       "key": "test/IR/image/test_001.jpg",
+       "points": [
+        [
+         275.01,
+         159.76
+        ],
+        [
+         311.76,
+         159.71
+        ],
+        [
+         311.81,
+         221.42
+        ],
+        [
+         275.28,
+         221.7
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_002.jpg",
+       "points": [
+        [
+         573.42,
+         214.41
+        ],
+        [
+         607.58,
+         214.42
+        ],
+        [
+         607.76,
+         273.69
+        ],
+        [
+         573.6,
+         274.23
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_013.jpg",
+       "points": [
+        [
+         42.47,
+         258.34
+        ],
+        [
+         79.77,
+         258.18
+        ],
+        [
+         80.07,
+         319.28
+        ],
+        [
+         43.32,
+         320.04
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         162.49,
+         252.12
+        ],
+        [
+         199.03,
+         251.92
+        ],
+        [
+         199.46,
+         313.03
+        ],
+        [
+         162.67,
+         313.47
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         344.59,
+         251.76
+        ],
+        [
+         381.12,
+         251.63
+        ],
+        [
+         381.34,
+         312.68
+        ],
+        [
+         344.86,
+         313.11
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         344.58,
+         313.64
+        ],
+        [
+         381.41,
+         313.56
+        ],
+        [
+         381.57,
+         374.01
+        ],
+        [
+         345.04,
+         375.1
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         344.42,
+         189.96
+        ],
+        [
+         380.76,
+         189.73
+        ],
+        [
+         381.28,
+         250.84
+        ],
+        [
+         344.56,
+         251.25
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         381.35,
+         66.6
+        ],
+        [
+         417.62,
+         66.38
+        ],
+        [
+         418.1,
+         127.13
+        ],
+        [
+         381.77,
+         127.59
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         417.92,
+         66.59
+        ],
+        [
+         456.48,
+         66.48
+        ],
+        [
+         456.58,
+         127.1
+        ],
+        [
+         418.7,
+         127.34
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_053.jpg",
+       "points": [
+        [
+         144.66,
+         26.94
+        ],
+        [
+         181.33,
+         26.91
+        ],
+        [
+         181.69,
+         88.13
+        ],
+        [
+         144.71,
+         88.36
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_065.jpg",
+       "points": [
+        [
+         253.34,
+         306.78
+        ],
+        [
+         290.31,
+         306.66
+        ],
+        [
+         290.62,
+         368.76
+        ],
+        [
+         253.52,
+         368.97
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_068.jpg",
+       "points": [
+        [
+         117.11,
+         139.1
+        ],
+        [
+         153.94,
+         139.03
+        ],
+        [
+         154.42,
+         200.54
+        ],
+        [
+         117.39,
+         200.75
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_068.jpg",
+       "points": [
+        [
+         80.16,
+         139.21
+        ],
+        [
+         116.38,
+         139.14
+        ],
+        [
+         116.63,
+         200.99
+        ],
+        [
+         80.37,
+         201.14
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_069.jpg",
+       "points": [
+        [
+         482.56,
+         451.67
+        ],
+        [
+         518.85,
+         451.66
+        ],
+        [
+         518.42,
+         511.04
+        ],
+        [
+         482.49,
+         511.02
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_082.jpg",
+       "points": [
+        [
+         501.16,
+         41.09
+        ],
+        [
+         536.6,
+         41.02
+        ],
+        [
+         536.76,
+         100.58
+        ],
+        [
+         501.37,
+         100.7
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_082.jpg",
+       "points": [
+        [
+         179.22,
+         42.98
+        ],
+        [
+         214.84,
+         43.05
+        ],
+        [
+         214.94,
+         103.03
+        ],
+        [
+         179.53,
+         102.81
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_082.jpg",
+       "points": [
+        [
+         536.77,
+         41.52
+        ],
+        [
+         570.89,
+         41.51
+        ],
+        [
+         570.97,
+         102.85
+        ],
+        [
+         537.37,
+         102.55
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_088.jpg",
+       "points": [
+        [
+         146.27,
+         300.62
+        ],
+        [
+         183.35,
+         300.53
+        ],
+        [
+         183.55,
+         361.42
+        ],
+        [
+         146.82,
+         361.69
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_088.jpg",
+       "points": [
+        [
+         506.38,
+         298.19
+        ],
+        [
+         541.5,
+         297.88
+        ],
+        [
+         541.88,
+         357.1
+        ],
+        [
+         506.78,
+         357.31
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_096.jpg",
+       "points": [
+        [
+         413.22,
+         339.91
+        ],
+        [
+         451.56,
+         339.9
+        ],
+        [
+         451.58,
+         399.07
+        ],
+        [
+         413.35,
+         399.24
+        ]
+       ]
+      }
+     ],
+     "n_set": 219,
+     "n_absent": 0,
+     "verbatim_share": 0.0,
+     "covered_share": 0.3515981735159817
+    }
+   },
+   "count_guard": {
+    "enabled": true,
+    "range": [
+     100,
+     700
+    ],
+    "before": 33,
+    "after": 105,
+    "steps": [
+     {
+      "param": "t_anom",
+      "value": 0.41,
+      "n": 37
+     },
+     {
+      "param": "t_anom",
+      "value": 0.4,
+      "n": 42
+     },
+     {
+      "param": "t_anom",
+      "value": 0.39,
+      "n": 47
+     },
+     {
+      "param": "t_anom",
+      "value": 0.38,
+      "n": 55
+     },
+     {
+      "param": "t_anom",
+      "value": 0.37,
+      "n": 59
+     },
+     {
+      "param": "t_anom",
+      "value": 0.36,
+      "n": 65
+     },
+     {
+      "param": "t_anom",
+      "value": 0.35,
+      "n": 72
+     },
+     {
+      "param": "t_anom",
+      "value": 0.34,
+      "n": 79
+     },
+     {
+      "param": "t_anom",
+      "value": 0.33,
+      "n": 86
+     },
+     {
+      "param": "t_anom",
+      "value": 0.32,
+      "n": 105
+     }
+    ],
+    "count_guard_unreachable": false,
+    "params_after": {
+     "g_u": 0.995,
+     "g_t_det": 0.5,
+     "g_k": 3,
+     "gate": false,
+     "rescue": false,
+     "t_anom": 0.32
+    }
+   },
+   "plan": {
+    "name": "high_prec",
+    "kind": "variant",
+    "sets": [
+     "probeC_gray"
+    ],
+    "guard": {
+     "probeC_gray": {
+      "n": 179,
+      "n_added": 179,
+      "n_removed": 179,
+      "removed_by_label": {
+       "solar_panel": 124,
+       "hotspot": 55
+      },
+      "n_absent_keys": 0
+     }
+    },
+    "guard_ir_pseudo_after_count_guard": {
+     "probeC_gray": {
+      "n": 179,
+      "n_added": 0,
+      "n_removed": 0,
+      "removed_by_label": {},
+      "n_absent_keys": 156
+     }
+    },
+    "params_meta": {
+     "variant": "high_prec",
+     "text_score": "mean3",
+     "objective": {
+      "A": 0.9639429412065965,
+      "B": 0.9604291732390626,
+      "B_all": 0.9655194683009332,
+      "mix": 0.96293323776765
+     },
+     "guard": {
+      "A": true,
+      "B": true
+     },
+     "subset_p10": {
+      "A": 0.9510822751341774,
+      "B": 0.9475776463658467,
+      "mix": 0.9497618196105566
+     },
+     "eo_oof_leaky_v1": true,
+     "eo_frozen_to_v1": true,
+     "vlm_oof_leaky": true,
+     "array": {
+      "array_min": 28,
+      "n_pseudo": 1046,
+      "n_array": 263,
+      "active": true,
+      "why": null,
+      "n_array_hotspot_gt": 193
+     },
+     "folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "smoke": false,
+     "fingerprints": {
+      "state": "0af4faaff7d8919a",
+      "cand": {
+       "path": "/home/joe/aicup/plan_v2/oof/candidates.parquet",
+       "mtime_ns": 1795384298034355123
+      },
+      "cls": {
+       "path": "/home/joe/aicup/plan_v2/oof/crop_cls_probs.parquet",
+       "mtime_ns": 1795397841475008582
+      },
+      "rsn": {
+       "path": "/home/joe/aicup/plan_v2/oof/reason_mbr.parquet",
+       "mtime_ns": 1795400494789746448
+      },
+      "consensus_EO": {
+       "path": "/home/joe/aicup/plan_v2/checkpoints/corner_refiner/consensus_EO.json",
+       "mtime_ns": 1795384213559760173
+      },
+      "consensus_IR": {
+       "path": "/home/joe/aicup/plan_v2/checkpoints/corner_refiner/consensus_IR.json",
+       "mtime_ns": 1795384289272163250
+      }
+     },
+     "created": "2026-11-23 10:46:31"
+    }
+   },
+   "write": {
+    "reasons": {
+     "n": 114,
+     "from_row": 114,
+     "fallback": 0,
+     "by_src": {
+      "vlm+clf+xm": 114
+     }
+    },
+    "xmc_rewrites": 0
+   },
+   "warnings": []
+  },
+  "cliff_safe": {
+   "path": "/home/joe/aicup/plan_v2/submissions/sub_v2_cliff_safe.json",
+   "kind": "variant",
+   "bytes": 6406933,
+   "sha256": "572406708f31d98f506e6ce6e525c89750eec8f98ef46a8deac5e212b914df07",
+   "check": {
+    "returncode": 0,
+    "passed": true,
+    "tail": [
+     "格式檢查通過：評分程式會接受這個檔案。",
+     "  檔案大小    6.11 MB（上限 50 MB）",
+     "  影像        1392 / 1392 張",
+     "  物件        64122 個（solar_panel 63498、hotspot 583、crack 41）",
+     "通過格式檢查只代表可以被正常評分，不代表分數高低。"
+    ]
+   },
+   "objects": {
+    "n_images": 1392,
+    "n_images_nonempty": 1392,
+    "n_objects": 64122,
+    "objects_per_class": {
+     "solar_panel": 63498,
+     "crack": 41,
+     "hotspot": 583
+    },
+    "objects_per_modality_class": {
+     "EO:crack": 41,
+     "EO:solar_panel": 36313,
+     "IR:hotspot": 583,
+     "IR:solar_panel": 27185
+    },
+    "objects_per_image": {
+     "p50": 24.0,
+     "p90": 113.0,
+     "max": 154
+    },
+    "reason_cluster_hist": {
+     "crack": {
+      "crack_1": 25,
+      "crack_2": 16
+     },
+     "hotspot": {
+      "hotspot_0": 105,
+      "hotspot_1": 462,
+      "hotspot_2": 5,
+      "hotspot_3": 11
+     }
+    },
+    "n_distinct_reasons": {
+     "crack": 3,
+     "hotspot": 9
+    }
+   },
+   "domains": {
+    "EO": {
+     "images": 696,
+     "objects": 36354,
+     "panels": 36313,
+     "cracks": 41,
+     "eo_hedge_n": 2
+    },
+    "IR_gray": {
+     "images": 496,
+     "objects": 11426,
+     "panels": 11180,
+     "hotspots": 246,
+     "images_with_hotspot": 185,
+     "gate_n": 0,
+     "rescue_n": 2,
+     "guard_n": {
+      "v2_probeC_rule": 15
+     },
+     "verbatim_n": 179,
+     "nonverbatim_n": 67,
+     "hedge_n": 0,
+     "hedge_rate": 0.0,
+     "vlm_cover": 1.0
+    },
+    "IR_pseudo": {
+     "images": 200,
+     "objects": 16342,
+     "panels": 16005,
+     "hotspots": 337,
+     "images_with_hotspot": 143,
+     "gate_n": 0,
+     "rescue_n": 29,
+     "guard_n": {
+      "probeC_pseudo_supported": 103,
+      "v1_primary_pseudo": 18
+     },
+     "verbatim_n": 0,
+     "nonverbatim_n": 337,
+     "hedge_n": 0,
+     "hedge_rate": 0.0,
+     "vlm_cover": 1.0
+    }
+   },
+   "nonverbatim_hotspots": 404,
+   "hedge_n": 0,
+   "hedge_rate": 0.0,
+   "vlm_cover": 1.0,
+   "verbatim_n": 179,
+   "verbatim_h0_n": 88,
+   "eo_hedge_n": 2,
+   "contradictions": 0,
+   "xmc_n": 0,
+   "coverage_n": 1,
+   "reason_src_hist": {
+    "coverage": 1,
+    "vlm+clf+xm": 403
+   },
+   "sentences_per_cluster": {
+    "hotspot_0": 105,
+    "hotspot_1": 462,
+    "hotspot_2": 5,
+    "hotspot_3": 11
+   },
+   "sentences_per_cluster_nonverbatim": {
+    "hotspot_0": 11,
+    "hotspot_1": 388,
+    "hotspot_2": 4,
+    "hotspot_3": 1
+   },
+   "non_bank_sentences": 0,
+   "clusters_missing": [],
+   "guard_coverage": {
+    "probeC_gray": {
+     "n": 179,
+     "n_covered": 179,
+     "n_verbatim": 179,
+     "n_missing": 0,
+     "missing": [],
+     "n_set": 179,
+     "n_absent": 0,
+     "verbatim_share": 1.0,
+     "covered_share": 1.0
+    },
+    "v1_primary_pseudo": {
+     "n": 87,
+     "n_covered": 87,
+     "n_verbatim": 0,
+     "n_missing": 0,
+     "missing": [],
+     "n_set": 87,
+     "n_absent": 0,
+     "verbatim_share": 0.0,
+     "covered_share": 1.0
+    },
+    "v2_probeC_rule": {
+     "n": 182,
+     "n_covered": 182,
+     "n_verbatim": 0,
+     "n_missing": 0,
+     "missing": [],
+     "n_set": 182,
+     "n_absent": 0,
+     "verbatim_share": 0.0,
+     "covered_share": 1.0
+    },
+    "probeC_pseudo_supported": {
+     "n": 219,
+     "n_covered": 219,
+     "n_verbatim": 0,
+     "n_missing": 0,
+     "missing": [],
+     "n_set": 219,
+     "n_absent": 0,
+     "verbatim_share": 0.0,
+     "covered_share": 1.0
+    }
+   },
+   "count_guard": {
+    "enabled": true,
+    "range": [
+     150,
+     900
+    ],
+    "before": 337,
+    "after": 337,
+    "steps": [],
+    "count_guard_unreachable": false,
+    "params_after": {
+     "g_u": 0.995,
+     "g_t_det": 0.5,
+     "g_k": 3,
+     "gate": true,
+     "rescue": true,
+     "t_anom": 0.26
+    }
+   },
+   "plan": {
+    "name": "cliff_safe",
+    "kind": "variant",
+    "sets": [
+     "probeC_gray",
+     "v1_primary_pseudo",
+     "v2_probeC_rule",
+     "probeC_pseudo_supported"
+    ],
+    "guard": {
+     "probeC_gray": {
+      "n": 179,
+      "n_added": 179,
+      "n_removed": 179,
+      "removed_by_label": {
+       "hotspot": 107,
+       "solar_panel": 72
+      },
+      "n_absent_keys": 0
+     },
+     "v1_primary_pseudo": {
+      "n": 87,
+      "covered": 69,
+      "relabel": 18,
+      "append": 0,
+      "n_absent_keys": 0
+     },
+     "v2_probeC_rule": {
+      "n": 182,
+      "covered": 167,
+      "relabel": 6,
+      "append": 9,
+      "n_absent_keys": 0
+     },
+     "probeC_pseudo_supported": {
+      "n": 219,
+      "covered": 116,
+      "relabel": 103,
+      "append": 0,
+      "n_absent_keys": 0
+     }
+    },
+    "guard_ir_pseudo_after_count_guard": null,
+    "params_meta": {
+     "variant": "cliff_safe",
+     "text_score": "mean3",
+     "objective": {
+      "A": 0.9634323343572817,
+      "B": 0.9565023899691976,
+      "B_all": 0.9521978452284623,
+      "mix": 0.9614409710273724
+     },
+     "guard": {
+      "A": true,
+      "B": true
+     },
+     "subset_p10": {
+      "A": 0.9506720777504085,
+      "B": 0.9455902059214263,
+      "mix": 0.949870118120737
+     },
+     "eo_oof_leaky_v1": true,
+     "eo_frozen_to_v1": true,
+     "vlm_oof_leaky": true,
+     "array": {
+      "array_min": 28,
+      "n_pseudo": 1046,
+      "n_array": 263,
+      "active": true,
+      "why": null,
+      "n_array_hotspot_gt": 193
+     },
+     "folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "smoke": false,
+     "fingerprints": {
+      "state": "0af4faaff7d8919a",
+      "cand": {
+       "path": "/home/joe/aicup/plan_v2/oof/candidates.parquet",
+       "mtime_ns": 1795384298034355123
+      },
+      "cls": {
+       "path": "/home/joe/aicup/plan_v2/oof/crop_cls_probs.parquet",
+       "mtime_ns": 1795397841475008582
+      },
+      "rsn": {
+       "path": "/home/joe/aicup/plan_v2/oof/reason_mbr.parquet",
+       "mtime_ns": 1795400494789746448
+      },
+      "consensus_EO": {
+       "path": "/home/joe/aicup/plan_v2/checkpoints/corner_refiner/consensus_EO.json",
+       "mtime_ns": 1795384213559760173
+      },
+      "consensus_IR": {
+       "path": "/home/joe/aicup/plan_v2/checkpoints/corner_refiner/consensus_IR.json",
+       "mtime_ns": 1795384289272163250
+      }
+     },
+     "created": "2026-11-23 10:46:36"
+    }
+   },
+   "write": {
+    "reasons": {
+     "n": 404,
+     "from_row": 404,
+     "fallback": 0,
+     "by_src": {
+      "vlm+clf+xm": 404
+     }
+    },
+    "xmc_rewrites": 0,
+    "cause_coverage": {
+     "n_changes": 1,
+     "counts_before": {
+      "hotspot_0": 12,
+      "hotspot_1": 388,
+      "hotspot_2": 4,
+      "hotspot_3": 0
+     },
+     "counts_after": {
+      "hotspot_0": 11,
+      "hotspot_1": 388,
+      "hotspot_2": 4,
+      "hotspot_3": 1
+     },
+     "changes": [
+      {
+       "key": "test/IR/image/test_057.jpg",
+       "obj": 1,
+       "from": "hotspot_0",
+       "to": "hotspot_3",
+       "p": 0.408098
+      }
+     ]
+    }
+   },
+   "warnings": []
+  },
+  "L1_pseudo_only": {
+   "path": "/home/joe/aicup/plan_v2/submissions/sub_v2_L1_pseudo_only.json",
+   "kind": "ladder",
+   "bytes": 6378568,
+   "sha256": "c907ca32e42770122a107d948dc9a8f74dd51b32f6daa8d7180ea2714ba2487e",
+   "check": {
+    "returncode": 0,
+    "passed": true,
+    "tail": [
+     "格式檢查通過：評分程式會接受這個檔案。",
+     "  檔案大小    6.08 MB（上限 50 MB）",
+     "  影像        1392 / 1392 張",
+     "  物件        64043 個（solar_panel 63673、hotspot 329、crack 41）",
+     "通過格式檢查只代表可以被正常評分，不代表分數高低。"
+    ]
+   },
+   "objects": {
+    "n_images": 1392,
+    "n_images_nonempty": 1392,
+    "n_objects": 64043,
+    "objects_per_class": {
+     "solar_panel": 63673,
+     "crack": 41,
+     "hotspot": 329
+    },
+    "objects_per_modality_class": {
+     "EO:crack": 41,
+     "EO:solar_panel": 36323,
+     "IR:hotspot": 329,
+     "IR:solar_panel": 27350
+    },
+    "objects_per_image": {
+     "p50": 24.0,
+     "p90": 113.90000000000009,
+     "max": 154
+    },
+    "reason_cluster_hist": {
+     "crack": {
+      "crack_1": 25,
+      "crack_2": 16
+     },
+     "hotspot": {
+      "hotspot_0": 94,
+      "hotspot_1": 224,
+      "hotspot_2": 1,
+      "hotspot_3": 10
+     }
+    },
+    "n_distinct_reasons": {
+     "crack": 3,
+     "hotspot": 8
+    }
+   },
+   "domains": {
+    "EO": {
+     "images": 696,
+     "objects": 36364,
+     "panels": 36323,
+     "cracks": 41,
+     "eo_hedge_n": 0
+    },
+    "IR_gray": {
+     "images": 496,
+     "objects": 11340,
+     "panels": 11161,
+     "hotspots": 179,
+     "images_with_hotspot": 156,
+     "gate_n": 0,
+     "rescue_n": 0,
+     "guard_n": {},
+     "verbatim_n": 179,
+     "nonverbatim_n": 0,
+     "hedge_n": 0,
+     "hedge_rate": 0.0,
+     "vlm_cover": 1.0
+    },
+    "IR_pseudo": {
+     "images": 200,
+     "objects": 16339,
+     "panels": 16189,
+     "hotspots": 150,
+     "images_with_hotspot": 86,
+     "gate_n": 0,
+     "rescue_n": 0,
+     "guard_n": {
+      "v1_primary_pseudo": 32
+     },
+     "verbatim_n": 0,
+     "nonverbatim_n": 150,
+     "hedge_n": 0,
+     "hedge_rate": 0.0,
+     "vlm_cover": 1.0
+    }
+   },
+   "nonverbatim_hotspots": 150,
+   "hedge_n": 0,
+   "hedge_rate": 0.0,
+   "vlm_cover": 1.0,
+   "verbatim_n": 179,
+   "verbatim_h0_n": 88,
+   "eo_hedge_n": 0,
+   "contradictions": 0,
+   "xmc_n": 0,
+   "coverage_n": 0,
+   "reason_src_hist": {
+    "vlm+clf+xm": 150
+   },
+   "sentences_per_cluster": {
+    "hotspot_0": 94,
+    "hotspot_1": 224,
+    "hotspot_2": 1,
+    "hotspot_3": 10
+   },
+   "sentences_per_cluster_nonverbatim": {
+    "hotspot_0": 0,
+    "hotspot_1": 150,
+    "hotspot_2": 0,
+    "hotspot_3": 0
+   },
+   "non_bank_sentences": 0,
+   "clusters_missing": [],
+   "guard_coverage": {
+    "probeC_gray": {
+     "n": 179,
+     "n_covered": 179,
+     "n_verbatim": 179,
+     "n_missing": 0,
+     "missing": [],
+     "n_set": 179,
+     "n_absent": 0,
+     "verbatim_share": 1.0,
+     "covered_share": 1.0
+    },
+    "v1_primary_pseudo": {
+     "n": 87,
+     "n_covered": 87,
+     "n_verbatim": 0,
+     "n_missing": 0,
+     "missing": [],
+     "n_set": 87,
+     "n_absent": 0,
+     "verbatim_share": 0.0,
+     "covered_share": 1.0
+    },
+    "v2_probeC_rule": {
+     "n": 182,
+     "n_covered": 160,
+     "n_verbatim": 0,
+     "n_missing": 22,
+     "missing": [
+      {
+       "key": "test/IR/image/test_057.jpg",
+       "points": [
+        [
+         512.19,
+         0.0
+        ],
+        [
+         640.0,
+         0.23
+        ],
+        [
+         639.06,
+         219.92
+        ],
+        [
+         511.22,
+         219.35
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_094.jpg",
+       "points": [
+        [
+         374.36,
+         235.95
+        ],
+        [
+         390.35,
+         235.86
+        ],
+        [
+         390.57,
+         262.66
+        ],
+        [
+         374.72,
+         262.82
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_111.jpg",
+       "points": [
+        [
+         387.36,
+         269.04
+        ],
+        [
+         415.36,
+         268.91
+        ],
+        [
+         415.46,
+         285.73
+        ],
+        [
+         387.45,
+         285.87
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_194.jpg",
+       "points": [
+        [
+         482.12,
+         74.97
+        ],
+        [
+         545.85,
+         20.12
+        ],
+        [
+         639.14,
+         131.26
+        ],
+        [
+         573.51,
+         185.65
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_220.jpg",
+       "points": [
+        [
+         369.98,
+         235.94
+        ],
+        [
+         384.11,
+         235.87
+        ],
+        [
+         384.35,
+         259.19
+        ],
+        [
+         370.08,
+         259.51
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_220.jpg",
+       "points": [
+        [
+         369.0,
+         165.0
+        ],
+        [
+         382.0,
+         165.0
+        ],
+        [
+         382.0,
+         258.0
+        ],
+        [
+         369.0,
+         258.0
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_221.jpg",
+       "points": [
+        [
+         366.67,
+         237.1
+        ],
+        [
+         380.32,
+         236.98
+        ],
+        [
+         380.66,
+         257.1
+        ],
+        [
+         366.92,
+         257.38
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_221.jpg",
+       "points": [
+        [
+         368.0,
+         247.0
+        ],
+        [
+         381.06,
+         247.0
+        ],
+        [
+         379.95,
+         257.0
+        ],
+        [
+         368.0,
+         257.0
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_253.jpg",
+       "points": [
+        [
+         364.1,
+         194.37
+        ],
+        [
+         378.34,
+         194.24
+        ],
+        [
+         378.97,
+         255.89
+        ],
+        [
+         365.79,
+         256.62
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_358.jpg",
+       "points": [
+        [
+         365.58,
+         233.86
+        ],
+        [
+         379.35,
+         233.71
+        ],
+        [
+         379.65,
+         257.18
+        ],
+        [
+         366.14,
+         257.54
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_358.jpg",
+       "points": [
+        [
+         367.0,
+         244.0
+        ],
+        [
+         380.0,
+         244.0
+        ],
+        [
+         380.0,
+         257.0
+        ],
+        [
+         367.0,
+         257.0
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_364.jpg",
+       "points": [
+        [
+         151.15,
+         168.43
+        ],
+        [
+         178.04,
+         164.14
+        ],
+        [
+         183.84,
+         198.27
+        ],
+        [
+         156.96,
+         202.56
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_418.jpg",
+       "points": [
+        [
+         161.39,
+         184.6
+        ],
+        [
+         187.87,
+         184.4
+        ],
+        [
+         187.98,
+         200.77
+        ],
+        [
+         161.47,
+         200.9
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_427.jpg",
+       "points": [
+        [
+         0.0,
+         134.27
+        ],
+        [
+         47.02,
+         132.89
+        ],
+        [
+         47.94,
+         165.99
+        ],
+        [
+         0.0,
+         167.49
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_482.jpg",
+       "points": [
+        [
+         370.2,
+         206.2
+        ],
+        [
+         384.08,
+         206.1
+        ],
+        [
+         384.49,
+         261.72
+        ],
+        [
+         370.61,
+         261.83
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_537.jpg",
+       "points": [
+        [
+         364.71,
+         224.46
+        ],
+        [
+         379.93,
+         224.23
+        ],
+        [
+         380.61,
+         267.44
+        ],
+        [
+         365.39,
+         267.67
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_537.jpg",
+       "points": [
+        [
+         364.95,
+         235.2
+        ],
+        [
+         378.52,
+         235.02
+        ],
+        [
+         379.12,
+         256.38
+        ],
+        [
+         365.71,
+         256.56
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_550.jpg",
+       "points": [
+        [
+         367.0,
+         213.0
+        ],
+        [
+         380.0,
+         213.0
+        ],
+        [
+         380.0,
+         262.0
+        ],
+        [
+         367.0,
+         262.0
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_556.jpg",
+       "points": [
+        [
+         365.91,
+         235.12
+        ],
+        [
+         377.02,
+         235.07
+        ],
+        [
+         376.95,
+         254.89
+        ],
+        [
+         365.94,
+         255.02
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_556.jpg",
+       "points": [
+        [
+         366.0,
+         236.0
+        ],
+        [
+         390.0,
+         236.0
+        ],
+        [
+         390.0,
+         255.0
+        ],
+        [
+         366.0,
+         255.0
+        ]
+       ]
+      }
+     ],
+     "n_set": 182,
+     "n_absent": 0,
+     "verbatim_share": 0.0,
+     "covered_share": 0.8791208791208791
+    },
+    "probeC_pseudo_supported": {
+     "n": 219,
+     "n_covered": 94,
+     "n_verbatim": 1,
+     "n_missing": 125,
+     "missing": [
+      {
+       "key": "test/IR/image/test_001.jpg",
+       "points": [
+        [
+         275.01,
+         159.76
+        ],
+        [
+         311.76,
+         159.71
+        ],
+        [
+         311.81,
+         221.42
+        ],
+        [
+         275.28,
+         221.7
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_002.jpg",
+       "points": [
+        [
+         573.42,
+         214.41
+        ],
+        [
+         607.58,
+         214.42
+        ],
+        [
+         607.76,
+         273.69
+        ],
+        [
+         573.6,
+         274.23
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_013.jpg",
+       "points": [
+        [
+         42.47,
+         258.34
+        ],
+        [
+         79.77,
+         258.18
+        ],
+        [
+         80.07,
+         319.28
+        ],
+        [
+         43.32,
+         320.04
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         162.49,
+         252.12
+        ],
+        [
+         199.03,
+         251.92
+        ],
+        [
+         199.46,
+         313.03
+        ],
+        [
+         162.67,
+         313.47
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         344.59,
+         251.76
+        ],
+        [
+         381.12,
+         251.63
+        ],
+        [
+         381.34,
+         312.68
+        ],
+        [
+         344.86,
+         313.11
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         344.58,
+         313.64
+        ],
+        [
+         381.41,
+         313.56
+        ],
+        [
+         381.57,
+         374.01
+        ],
+        [
+         345.04,
+         375.1
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         344.42,
+         189.96
+        ],
+        [
+         380.76,
+         189.73
+        ],
+        [
+         381.28,
+         250.84
+        ],
+        [
+         344.56,
+         251.25
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         381.35,
+         66.6
+        ],
+        [
+         417.62,
+         66.38
+        ],
+        [
+         418.1,
+         127.13
+        ],
+        [
+         381.77,
+         127.59
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         417.92,
+         66.59
+        ],
+        [
+         456.48,
+         66.48
+        ],
+        [
+         456.58,
+         127.1
+        ],
+        [
+         418.7,
+         127.34
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_053.jpg",
+       "points": [
+        [
+         144.66,
+         26.94
+        ],
+        [
+         181.33,
+         26.91
+        ],
+        [
+         181.69,
+         88.13
+        ],
+        [
+         144.71,
+         88.36
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_065.jpg",
+       "points": [
+        [
+         253.34,
+         306.78
+        ],
+        [
+         290.31,
+         306.66
+        ],
+        [
+         290.62,
+         368.76
+        ],
+        [
+         253.52,
+         368.97
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_068.jpg",
+       "points": [
+        [
+         117.11,
+         139.1
+        ],
+        [
+         153.94,
+         139.03
+        ],
+        [
+         154.42,
+         200.54
+        ],
+        [
+         117.39,
+         200.75
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_068.jpg",
+       "points": [
+        [
+         80.16,
+         139.21
+        ],
+        [
+         116.38,
+         139.14
+        ],
+        [
+         116.63,
+         200.99
+        ],
+        [
+         80.37,
+         201.14
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_069.jpg",
+       "points": [
+        [
+         482.56,
+         451.67
+        ],
+        [
+         518.85,
+         451.66
+        ],
+        [
+         518.42,
+         511.04
+        ],
+        [
+         482.49,
+         511.02
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_082.jpg",
+       "points": [
+        [
+         179.22,
+         42.98
+        ],
+        [
+         214.84,
+         43.05
+        ],
+        [
+         214.94,
+         103.03
+        ],
+        [
+         179.53,
+         102.81
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_082.jpg",
+       "points": [
+        [
+         536.77,
+         41.52
+        ],
+        [
+         570.89,
+         41.51
+        ],
+        [
+         570.97,
+         102.85
+        ],
+        [
+         537.37,
+         102.55
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_088.jpg",
+       "points": [
+        [
+         146.27,
+         300.62
+        ],
+        [
+         183.35,
+         300.53
+        ],
+        [
+         183.55,
+         361.42
+        ],
+        [
+         146.82,
+         361.69
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_088.jpg",
+       "points": [
+        [
+         506.38,
+         298.19
+        ],
+        [
+         541.5,
+         297.88
+        ],
+        [
+         541.88,
+         357.1
+        ],
+        [
+         506.78,
+         357.31
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_096.jpg",
+       "points": [
+        [
+         413.22,
+         339.91
+        ],
+        [
+         451.56,
+         339.9
+        ],
+        [
+         451.58,
+         399.07
+        ],
+        [
+         413.35,
+         399.24
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_098.jpg",
+       "points": [
+        [
+         604.86,
+         263.93
+        ],
+        [
+         639.83,
+         264.0
+        ],
+        [
+         639.79,
+         322.64
+        ],
+        [
+         604.84,
+         322.61
+        ]
+       ]
+      }
+     ],
+     "n_set": 219,
+     "n_absent": 0,
+     "verbatim_share": 0.0045662100456621,
+     "covered_share": 0.4292237442922374
+    }
+   },
+   "count_guard": null,
+   "plan": {
+    "name": "L1_pseudo_only",
+    "kind": "ladder",
+    "pseudo_relabel": 150,
+    "pseudo_v2_dropped": 0,
+    "pseudo_base_reverted": 947,
+    "pseudo_guard": {
+     "v1_primary_pseudo": {
+      "n": 87,
+      "covered": 87,
+      "relabel": 0,
+      "append": 0
+     }
+    },
+    "change": "pseudo-colour hotspot labels re-decided by v2 (v1 geometry)"
+   },
+   "write": {
+    "reasons": {
+     "n": 150,
+     "from_row": 150,
+     "fallback": 0,
+     "by_src": {
+      "vlm+clf+xm": 150
+     }
+    },
+    "xmc_rewrites": 0
+   },
+   "warnings": []
+  },
+  "L2": {
+   "path": "/home/joe/aicup/plan_v2/submissions/sub_v2_L2.json",
+   "kind": "ladder",
+   "bytes": 6379972,
+   "sha256": "b0d42fddc78cda428b79c1a412471b189676435e0d6cba9a039dff73800606c9",
+   "check": {
+    "returncode": 0,
+    "passed": true,
+    "tail": [
+     "格式檢查通過：評分程式會接受這個檔案。",
+     "  檔案大小    6.08 MB（上限 50 MB）",
+     "  影像        1392 / 1392 張",
+     "  物件        64043 個（solar_panel 63658、hotspot 344、crack 41）",
+     "通過格式檢查只代表可以被正常評分，不代表分數高低。"
+    ]
+   },
+   "objects": {
+    "n_images": 1392,
+    "n_images_nonempty": 1392,
+    "n_objects": 64043,
+    "objects_per_class": {
+     "solar_panel": 63658,
+     "crack": 41,
+     "hotspot": 344
+    },
+    "objects_per_modality_class": {
+     "EO:crack": 41,
+     "EO:solar_panel": 36323,
+     "IR:hotspot": 344,
+     "IR:solar_panel": 27335
+    },
+    "objects_per_image": {
+     "p50": 24.0,
+     "p90": 113.90000000000009,
+     "max": 154
+    },
+    "reason_cluster_hist": {
+     "crack": {
+      "crack_1": 25,
+      "crack_2": 16
+     },
+     "hotspot": {
+      "hotspot_0": 94,
+      "hotspot_1": 235,
+      "hotspot_2": 5,
+      "hotspot_3": 10
+     }
+    },
+    "n_distinct_reasons": {
+     "crack": 3,
+     "hotspot": 8
+    }
+   },
+   "domains": {
+    "EO": {
+     "images": 696,
+     "objects": 36364,
+     "panels": 36323,
+     "cracks": 41,
+     "eo_hedge_n": 0
+    },
+    "IR_gray": {
+     "images": 496,
+     "objects": 11340,
+     "panels": 11146,
+     "hotspots": 194,
+     "images_with_hotspot": 159,
+     "gate_n": 0,
+     "rescue_n": 0,
+     "guard_n": {},
+     "verbatim_n": 179,
+     "nonverbatim_n": 15,
+     "hedge_n": 0,
+     "hedge_rate": 0.0,
+     "vlm_cover": 1.0
+    },
+    "IR_pseudo": {
+     "images": 200,
+     "objects": 16339,
+     "panels": 16189,
+     "hotspots": 150,
+     "images_with_hotspot": 86,
+     "gate_n": 0,
+     "rescue_n": 0,
+     "guard_n": {
+      "v1_primary_pseudo": 32
+     },
+     "verbatim_n": 0,
+     "nonverbatim_n": 150,
+     "hedge_n": 0,
+     "hedge_rate": 0.0,
+     "vlm_cover": 1.0
+    }
+   },
+   "nonverbatim_hotspots": 165,
+   "hedge_n": 0,
+   "hedge_rate": 0.0,
+   "vlm_cover": 1.0,
+   "verbatim_n": 179,
+   "verbatim_h0_n": 88,
+   "eo_hedge_n": 0,
+   "contradictions": 0,
+   "xmc_n": 0,
+   "coverage_n": 0,
+   "reason_src_hist": {
+    "vlm+clf+xm": 165
+   },
+   "sentences_per_cluster": {
+    "hotspot_0": 94,
+    "hotspot_1": 235,
+    "hotspot_2": 5,
+    "hotspot_3": 10
+   },
+   "sentences_per_cluster_nonverbatim": {
+    "hotspot_0": 0,
+    "hotspot_1": 161,
+    "hotspot_2": 4,
+    "hotspot_3": 0
+   },
+   "non_bank_sentences": 0,
+   "clusters_missing": [],
+   "guard_coverage": {
+    "probeC_gray": {
+     "n": 179,
+     "n_covered": 179,
+     "n_verbatim": 179,
+     "n_missing": 0,
+     "missing": [],
+     "n_set": 179,
+     "n_absent": 0,
+     "verbatim_share": 1.0,
+     "covered_share": 1.0
+    },
+    "v1_primary_pseudo": {
+     "n": 87,
+     "n_covered": 87,
+     "n_verbatim": 0,
+     "n_missing": 0,
+     "missing": [],
+     "n_set": 87,
+     "n_absent": 0,
+     "verbatim_share": 0.0,
+     "covered_share": 1.0
+    },
+    "v2_probeC_rule": {
+     "n": 182,
+     "n_covered": 164,
+     "n_verbatim": 0,
+     "n_missing": 18,
+     "missing": [
+      {
+       "key": "test/IR/image/test_057.jpg",
+       "points": [
+        [
+         512.19,
+         0.0
+        ],
+        [
+         640.0,
+         0.23
+        ],
+        [
+         639.06,
+         219.92
+        ],
+        [
+         511.22,
+         219.35
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_094.jpg",
+       "points": [
+        [
+         374.36,
+         235.95
+        ],
+        [
+         390.35,
+         235.86
+        ],
+        [
+         390.57,
+         262.66
+        ],
+        [
+         374.72,
+         262.82
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_111.jpg",
+       "points": [
+        [
+         387.36,
+         269.04
+        ],
+        [
+         415.36,
+         268.91
+        ],
+        [
+         415.46,
+         285.73
+        ],
+        [
+         387.45,
+         285.87
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_194.jpg",
+       "points": [
+        [
+         482.12,
+         74.97
+        ],
+        [
+         545.85,
+         20.12
+        ],
+        [
+         639.14,
+         131.26
+        ],
+        [
+         573.51,
+         185.65
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_220.jpg",
+       "points": [
+        [
+         369.98,
+         235.94
+        ],
+        [
+         384.11,
+         235.87
+        ],
+        [
+         384.35,
+         259.19
+        ],
+        [
+         370.08,
+         259.51
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_220.jpg",
+       "points": [
+        [
+         369.0,
+         165.0
+        ],
+        [
+         382.0,
+         165.0
+        ],
+        [
+         382.0,
+         258.0
+        ],
+        [
+         369.0,
+         258.0
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_221.jpg",
+       "points": [
+        [
+         366.67,
+         237.1
+        ],
+        [
+         380.32,
+         236.98
+        ],
+        [
+         380.66,
+         257.1
+        ],
+        [
+         366.92,
+         257.38
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_221.jpg",
+       "points": [
+        [
+         368.0,
+         247.0
+        ],
+        [
+         381.06,
+         247.0
+        ],
+        [
+         379.95,
+         257.0
+        ],
+        [
+         368.0,
+         257.0
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_253.jpg",
+       "points": [
+        [
+         364.1,
+         194.37
+        ],
+        [
+         378.34,
+         194.24
+        ],
+        [
+         378.97,
+         255.89
+        ],
+        [
+         365.79,
+         256.62
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_358.jpg",
+       "points": [
+        [
+         365.58,
+         233.86
+        ],
+        [
+         379.35,
+         233.71
+        ],
+        [
+         379.65,
+         257.18
+        ],
+        [
+         366.14,
+         257.54
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_358.jpg",
+       "points": [
+        [
+         367.0,
+         244.0
+        ],
+        [
+         380.0,
+         244.0
+        ],
+        [
+         380.0,
+         257.0
+        ],
+        [
+         367.0,
+         257.0
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_364.jpg",
+       "points": [
+        [
+         151.15,
+         168.43
+        ],
+        [
+         178.04,
+         164.14
+        ],
+        [
+         183.84,
+         198.27
+        ],
+        [
+         156.96,
+         202.56
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_482.jpg",
+       "points": [
+        [
+         370.2,
+         206.2
+        ],
+        [
+         384.08,
+         206.1
+        ],
+        [
+         384.49,
+         261.72
+        ],
+        [
+         370.61,
+         261.83
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_537.jpg",
+       "points": [
+        [
+         364.71,
+         224.46
+        ],
+        [
+         379.93,
+         224.23
+        ],
+        [
+         380.61,
+         267.44
+        ],
+        [
+         365.39,
+         267.67
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_537.jpg",
+       "points": [
+        [
+         364.95,
+         235.2
+        ],
+        [
+         378.52,
+         235.02
+        ],
+        [
+         379.12,
+         256.38
+        ],
+        [
+         365.71,
+         256.56
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_550.jpg",
+       "points": [
+        [
+         367.0,
+         213.0
+        ],
+        [
+         380.0,
+         213.0
+        ],
+        [
+         380.0,
+         262.0
+        ],
+        [
+         367.0,
+         262.0
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_556.jpg",
+       "points": [
+        [
+         365.91,
+         235.12
+        ],
+        [
+         377.02,
+         235.07
+        ],
+        [
+         376.95,
+         254.89
+        ],
+        [
+         365.94,
+         255.02
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_556.jpg",
+       "points": [
+        [
+         366.0,
+         236.0
+        ],
+        [
+         390.0,
+         236.0
+        ],
+        [
+         390.0,
+         255.0
+        ],
+        [
+         366.0,
+         255.0
+        ]
+       ]
+      }
+     ],
+     "n_set": 182,
+     "n_absent": 0,
+     "verbatim_share": 0.0,
+     "covered_share": 0.9010989010989011
+    },
+    "probeC_pseudo_supported": {
+     "n": 219,
+     "n_covered": 94,
+     "n_verbatim": 1,
+     "n_missing": 125,
+     "missing": [
+      {
+       "key": "test/IR/image/test_001.jpg",
+       "points": [
+        [
+         275.01,
+         159.76
+        ],
+        [
+         311.76,
+         159.71
+        ],
+        [
+         311.81,
+         221.42
+        ],
+        [
+         275.28,
+         221.7
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_002.jpg",
+       "points": [
+        [
+         573.42,
+         214.41
+        ],
+        [
+         607.58,
+         214.42
+        ],
+        [
+         607.76,
+         273.69
+        ],
+        [
+         573.6,
+         274.23
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_013.jpg",
+       "points": [
+        [
+         42.47,
+         258.34
+        ],
+        [
+         79.77,
+         258.18
+        ],
+        [
+         80.07,
+         319.28
+        ],
+        [
+         43.32,
+         320.04
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         162.49,
+         252.12
+        ],
+        [
+         199.03,
+         251.92
+        ],
+        [
+         199.46,
+         313.03
+        ],
+        [
+         162.67,
+         313.47
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         344.59,
+         251.76
+        ],
+        [
+         381.12,
+         251.63
+        ],
+        [
+         381.34,
+         312.68
+        ],
+        [
+         344.86,
+         313.11
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         344.58,
+         313.64
+        ],
+        [
+         381.41,
+         313.56
+        ],
+        [
+         381.57,
+         374.01
+        ],
+        [
+         345.04,
+         375.1
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         344.42,
+         189.96
+        ],
+        [
+         380.76,
+         189.73
+        ],
+        [
+         381.28,
+         250.84
+        ],
+        [
+         344.56,
+         251.25
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         381.35,
+         66.6
+        ],
+        [
+         417.62,
+         66.38
+        ],
+        [
+         418.1,
+         127.13
+        ],
+        [
+         381.77,
+         127.59
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         417.92,
+         66.59
+        ],
+        [
+         456.48,
+         66.48
+        ],
+        [
+         456.58,
+         127.1
+        ],
+        [
+         418.7,
+         127.34
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_053.jpg",
+       "points": [
+        [
+         144.66,
+         26.94
+        ],
+        [
+         181.33,
+         26.91
+        ],
+        [
+         181.69,
+         88.13
+        ],
+        [
+         144.71,
+         88.36
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_065.jpg",
+       "points": [
+        [
+         253.34,
+         306.78
+        ],
+        [
+         290.31,
+         306.66
+        ],
+        [
+         290.62,
+         368.76
+        ],
+        [
+         253.52,
+         368.97
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_068.jpg",
+       "points": [
+        [
+         117.11,
+         139.1
+        ],
+        [
+         153.94,
+         139.03
+        ],
+        [
+         154.42,
+         200.54
+        ],
+        [
+         117.39,
+         200.75
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_068.jpg",
+       "points": [
+        [
+         80.16,
+         139.21
+        ],
+        [
+         116.38,
+         139.14
+        ],
+        [
+         116.63,
+         200.99
+        ],
+        [
+         80.37,
+         201.14
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_069.jpg",
+       "points": [
+        [
+         482.56,
+         451.67
+        ],
+        [
+         518.85,
+         451.66
+        ],
+        [
+         518.42,
+         511.04
+        ],
+        [
+         482.49,
+         511.02
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_082.jpg",
+       "points": [
+        [
+         179.22,
+         42.98
+        ],
+        [
+         214.84,
+         43.05
+        ],
+        [
+         214.94,
+         103.03
+        ],
+        [
+         179.53,
+         102.81
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_082.jpg",
+       "points": [
+        [
+         536.77,
+         41.52
+        ],
+        [
+         570.89,
+         41.51
+        ],
+        [
+         570.97,
+         102.85
+        ],
+        [
+         537.37,
+         102.55
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_088.jpg",
+       "points": [
+        [
+         146.27,
+         300.62
+        ],
+        [
+         183.35,
+         300.53
+        ],
+        [
+         183.55,
+         361.42
+        ],
+        [
+         146.82,
+         361.69
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_088.jpg",
+       "points": [
+        [
+         506.38,
+         298.19
+        ],
+        [
+         541.5,
+         297.88
+        ],
+        [
+         541.88,
+         357.1
+        ],
+        [
+         506.78,
+         357.31
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_096.jpg",
+       "points": [
+        [
+         413.22,
+         339.91
+        ],
+        [
+         451.56,
+         339.9
+        ],
+        [
+         451.58,
+         399.07
+        ],
+        [
+         413.35,
+         399.24
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_098.jpg",
+       "points": [
+        [
+         604.86,
+         263.93
+        ],
+        [
+         639.83,
+         264.0
+        ],
+        [
+         639.79,
+         322.64
+        ],
+        [
+         604.84,
+         322.61
+        ]
+       ]
+      }
+     ],
+     "n_set": 219,
+     "n_absent": 0,
+     "verbatim_share": 0.0045662100456621,
+     "covered_share": 0.4292237442922374
+    }
+   },
+   "count_guard": null,
+   "plan": {
+    "name": "L2",
+    "kind": "ladder",
+    "gray_relabel": 15,
+    "gray_v2_dropped": 0,
+    "change": "L1 + gray v2 hotspots on v1 geometry (179 verbatim kept)"
+   },
+   "write": {
+    "reasons": {
+     "n": 165,
+     "from_row": 165,
+     "fallback": 0,
+     "by_src": {
+      "vlm+clf+xm": 165
+     }
+    },
+    "xmc_rewrites": 0
+   },
+   "warnings": []
+  },
+  "L3": {
+   "path": "/home/joe/aicup/plan_v2/submissions/sub_v2_L3.json",
+   "kind": "ladder",
+   "bytes": 6381711,
+   "sha256": "dbf927dcda2de6c159adaf501d65f6dd95c74e6030c22f30abf8e81edfcd8d72",
+   "check": {
+    "returncode": 0,
+    "passed": true,
+    "tail": [
+     "格式檢查通過：評分程式會接受這個檔案。",
+     "  檔案大小    6.09 MB（上限 50 MB）",
+     "  影像        1392 / 1392 張",
+     "  物件        64123 個（solar_panel 63738、hotspot 344、crack 41）",
+     "通過格式檢查只代表可以被正常評分，不代表分數高低。"
+    ]
+   },
+   "objects": {
+    "n_images": 1392,
+    "n_images_nonempty": 1392,
+    "n_objects": 64123,
+    "objects_per_class": {
+     "solar_panel": 63738,
+     "crack": 41,
+     "hotspot": 344
+    },
+    "objects_per_modality_class": {
+     "EO:crack": 41,
+     "EO:solar_panel": 36323,
+     "IR:hotspot": 344,
+     "IR:solar_panel": 27415
+    },
+    "objects_per_image": {
+     "p50": 24.0,
+     "p90": 113.90000000000009,
+     "max": 154
+    },
+    "reason_cluster_hist": {
+     "crack": {
+      "crack_1": 25,
+      "crack_2": 16
+     },
+     "hotspot": {
+      "hotspot_0": 94,
+      "hotspot_1": 235,
+      "hotspot_2": 5,
+      "hotspot_3": 10
+     }
+    },
+    "n_distinct_reasons": {
+     "crack": 3,
+     "hotspot": 8
+    }
+   },
+   "domains": {
+    "EO": {
+     "images": 696,
+     "objects": 36364,
+     "panels": 36323,
+     "cracks": 41,
+     "eo_hedge_n": 0
+    },
+    "IR_gray": {
+     "images": 496,
+     "objects": 11417,
+     "panels": 11223,
+     "hotspots": 194,
+     "images_with_hotspot": 159,
+     "gate_n": 0,
+     "rescue_n": 0,
+     "guard_n": {},
+     "verbatim_n": 179,
+     "nonverbatim_n": 15,
+     "hedge_n": 0,
+     "hedge_rate": 0.0,
+     "vlm_cover": 1.0
+    },
+    "IR_pseudo": {
+     "images": 200,
+     "objects": 16342,
+     "panels": 16192,
+     "hotspots": 150,
+     "images_with_hotspot": 86,
+     "gate_n": 0,
+     "rescue_n": 0,
+     "guard_n": {
+      "v1_primary_pseudo": 32
+     },
+     "verbatim_n": 0,
+     "nonverbatim_n": 150,
+     "hedge_n": 0,
+     "hedge_rate": 0.0,
+     "vlm_cover": 1.0
+    }
+   },
+   "nonverbatim_hotspots": 165,
+   "hedge_n": 0,
+   "hedge_rate": 0.0,
+   "vlm_cover": 1.0,
+   "verbatim_n": 179,
+   "verbatim_h0_n": 88,
+   "eo_hedge_n": 0,
+   "contradictions": 0,
+   "xmc_n": 0,
+   "coverage_n": 0,
+   "reason_src_hist": {
+    "vlm+clf+xm": 165
+   },
+   "sentences_per_cluster": {
+    "hotspot_0": 94,
+    "hotspot_1": 235,
+    "hotspot_2": 5,
+    "hotspot_3": 10
+   },
+   "sentences_per_cluster_nonverbatim": {
+    "hotspot_0": 0,
+    "hotspot_1": 161,
+    "hotspot_2": 4,
+    "hotspot_3": 0
+   },
+   "non_bank_sentences": 0,
+   "clusters_missing": [],
+   "guard_coverage": {
+    "probeC_gray": {
+     "n": 179,
+     "n_covered": 179,
+     "n_verbatim": 179,
+     "n_missing": 0,
+     "missing": [],
+     "n_set": 179,
+     "n_absent": 0,
+     "verbatim_share": 1.0,
+     "covered_share": 1.0
+    },
+    "v1_primary_pseudo": {
+     "n": 87,
+     "n_covered": 87,
+     "n_verbatim": 0,
+     "n_missing": 0,
+     "missing": [],
+     "n_set": 87,
+     "n_absent": 0,
+     "verbatim_share": 0.0,
+     "covered_share": 1.0
+    },
+    "v2_probeC_rule": {
+     "n": 182,
+     "n_covered": 164,
+     "n_verbatim": 0,
+     "n_missing": 18,
+     "missing": [
+      {
+       "key": "test/IR/image/test_057.jpg",
+       "points": [
+        [
+         512.19,
+         0.0
+        ],
+        [
+         640.0,
+         0.23
+        ],
+        [
+         639.06,
+         219.92
+        ],
+        [
+         511.22,
+         219.35
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_094.jpg",
+       "points": [
+        [
+         374.36,
+         235.95
+        ],
+        [
+         390.35,
+         235.86
+        ],
+        [
+         390.57,
+         262.66
+        ],
+        [
+         374.72,
+         262.82
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_111.jpg",
+       "points": [
+        [
+         387.36,
+         269.04
+        ],
+        [
+         415.36,
+         268.91
+        ],
+        [
+         415.46,
+         285.73
+        ],
+        [
+         387.45,
+         285.87
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_194.jpg",
+       "points": [
+        [
+         482.12,
+         74.97
+        ],
+        [
+         545.85,
+         20.12
+        ],
+        [
+         639.14,
+         131.26
+        ],
+        [
+         573.51,
+         185.65
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_220.jpg",
+       "points": [
+        [
+         369.98,
+         235.94
+        ],
+        [
+         384.11,
+         235.87
+        ],
+        [
+         384.35,
+         259.19
+        ],
+        [
+         370.08,
+         259.51
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_220.jpg",
+       "points": [
+        [
+         369.0,
+         165.0
+        ],
+        [
+         382.0,
+         165.0
+        ],
+        [
+         382.0,
+         258.0
+        ],
+        [
+         369.0,
+         258.0
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_221.jpg",
+       "points": [
+        [
+         366.67,
+         237.1
+        ],
+        [
+         380.32,
+         236.98
+        ],
+        [
+         380.66,
+         257.1
+        ],
+        [
+         366.92,
+         257.38
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_221.jpg",
+       "points": [
+        [
+         368.0,
+         247.0
+        ],
+        [
+         381.06,
+         247.0
+        ],
+        [
+         379.95,
+         257.0
+        ],
+        [
+         368.0,
+         257.0
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_253.jpg",
+       "points": [
+        [
+         364.1,
+         194.37
+        ],
+        [
+         378.34,
+         194.24
+        ],
+        [
+         378.97,
+         255.89
+        ],
+        [
+         365.79,
+         256.62
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_358.jpg",
+       "points": [
+        [
+         365.58,
+         233.86
+        ],
+        [
+         379.35,
+         233.71
+        ],
+        [
+         379.65,
+         257.18
+        ],
+        [
+         366.14,
+         257.54
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_358.jpg",
+       "points": [
+        [
+         367.0,
+         244.0
+        ],
+        [
+         380.0,
+         244.0
+        ],
+        [
+         380.0,
+         257.0
+        ],
+        [
+         367.0,
+         257.0
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_364.jpg",
+       "points": [
+        [
+         151.15,
+         168.43
+        ],
+        [
+         178.04,
+         164.14
+        ],
+        [
+         183.84,
+         198.27
+        ],
+        [
+         156.96,
+         202.56
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_482.jpg",
+       "points": [
+        [
+         370.2,
+         206.2
+        ],
+        [
+         384.08,
+         206.1
+        ],
+        [
+         384.49,
+         261.72
+        ],
+        [
+         370.61,
+         261.83
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_537.jpg",
+       "points": [
+        [
+         364.71,
+         224.46
+        ],
+        [
+         379.93,
+         224.23
+        ],
+        [
+         380.61,
+         267.44
+        ],
+        [
+         365.39,
+         267.67
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_537.jpg",
+       "points": [
+        [
+         364.95,
+         235.2
+        ],
+        [
+         378.52,
+         235.02
+        ],
+        [
+         379.12,
+         256.38
+        ],
+        [
+         365.71,
+         256.56
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_550.jpg",
+       "points": [
+        [
+         367.0,
+         213.0
+        ],
+        [
+         380.0,
+         213.0
+        ],
+        [
+         380.0,
+         262.0
+        ],
+        [
+         367.0,
+         262.0
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_556.jpg",
+       "points": [
+        [
+         365.91,
+         235.12
+        ],
+        [
+         377.02,
+         235.07
+        ],
+        [
+         376.95,
+         254.89
+        ],
+        [
+         365.94,
+         255.02
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_556.jpg",
+       "points": [
+        [
+         366.0,
+         236.0
+        ],
+        [
+         390.0,
+         236.0
+        ],
+        [
+         390.0,
+         255.0
+        ],
+        [
+         366.0,
+         255.0
+        ]
+       ]
+      }
+     ],
+     "n_set": 182,
+     "n_absent": 0,
+     "verbatim_share": 0.0,
+     "covered_share": 0.9010989010989011
+    },
+    "probeC_pseudo_supported": {
+     "n": 219,
+     "n_covered": 94,
+     "n_verbatim": 0,
+     "n_missing": 125,
+     "missing": [
+      {
+       "key": "test/IR/image/test_001.jpg",
+       "points": [
+        [
+         275.01,
+         159.76
+        ],
+        [
+         311.76,
+         159.71
+        ],
+        [
+         311.81,
+         221.42
+        ],
+        [
+         275.28,
+         221.7
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_002.jpg",
+       "points": [
+        [
+         573.42,
+         214.41
+        ],
+        [
+         607.58,
+         214.42
+        ],
+        [
+         607.76,
+         273.69
+        ],
+        [
+         573.6,
+         274.23
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_013.jpg",
+       "points": [
+        [
+         42.47,
+         258.34
+        ],
+        [
+         79.77,
+         258.18
+        ],
+        [
+         80.07,
+         319.28
+        ],
+        [
+         43.32,
+         320.04
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         162.49,
+         252.12
+        ],
+        [
+         199.03,
+         251.92
+        ],
+        [
+         199.46,
+         313.03
+        ],
+        [
+         162.67,
+         313.47
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         344.59,
+         251.76
+        ],
+        [
+         381.12,
+         251.63
+        ],
+        [
+         381.34,
+         312.68
+        ],
+        [
+         344.86,
+         313.11
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         344.58,
+         313.64
+        ],
+        [
+         381.41,
+         313.56
+        ],
+        [
+         381.57,
+         374.01
+        ],
+        [
+         345.04,
+         375.1
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         344.42,
+         189.96
+        ],
+        [
+         380.76,
+         189.73
+        ],
+        [
+         381.28,
+         250.84
+        ],
+        [
+         344.56,
+         251.25
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         381.35,
+         66.6
+        ],
+        [
+         417.62,
+         66.38
+        ],
+        [
+         418.1,
+         127.13
+        ],
+        [
+         381.77,
+         127.59
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_030.jpg",
+       "points": [
+        [
+         417.92,
+         66.59
+        ],
+        [
+         456.48,
+         66.48
+        ],
+        [
+         456.58,
+         127.1
+        ],
+        [
+         418.7,
+         127.34
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_053.jpg",
+       "points": [
+        [
+         144.66,
+         26.94
+        ],
+        [
+         181.33,
+         26.91
+        ],
+        [
+         181.69,
+         88.13
+        ],
+        [
+         144.71,
+         88.36
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_065.jpg",
+       "points": [
+        [
+         253.34,
+         306.78
+        ],
+        [
+         290.31,
+         306.66
+        ],
+        [
+         290.62,
+         368.76
+        ],
+        [
+         253.52,
+         368.97
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_068.jpg",
+       "points": [
+        [
+         117.11,
+         139.1
+        ],
+        [
+         153.94,
+         139.03
+        ],
+        [
+         154.42,
+         200.54
+        ],
+        [
+         117.39,
+         200.75
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_068.jpg",
+       "points": [
+        [
+         80.16,
+         139.21
+        ],
+        [
+         116.38,
+         139.14
+        ],
+        [
+         116.63,
+         200.99
+        ],
+        [
+         80.37,
+         201.14
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_069.jpg",
+       "points": [
+        [
+         482.56,
+         451.67
+        ],
+        [
+         518.85,
+         451.66
+        ],
+        [
+         518.42,
+         511.04
+        ],
+        [
+         482.49,
+         511.02
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_082.jpg",
+       "points": [
+        [
+         179.22,
+         42.98
+        ],
+        [
+         214.84,
+         43.05
+        ],
+        [
+         214.94,
+         103.03
+        ],
+        [
+         179.53,
+         102.81
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_082.jpg",
+       "points": [
+        [
+         536.77,
+         41.52
+        ],
+        [
+         570.89,
+         41.51
+        ],
+        [
+         570.97,
+         102.85
+        ],
+        [
+         537.37,
+         102.55
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_088.jpg",
+       "points": [
+        [
+         146.27,
+         300.62
+        ],
+        [
+         183.35,
+         300.53
+        ],
+        [
+         183.55,
+         361.42
+        ],
+        [
+         146.82,
+         361.69
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_088.jpg",
+       "points": [
+        [
+         506.38,
+         298.19
+        ],
+        [
+         541.5,
+         297.88
+        ],
+        [
+         541.88,
+         357.1
+        ],
+        [
+         506.78,
+         357.31
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_096.jpg",
+       "points": [
+        [
+         413.22,
+         339.91
+        ],
+        [
+         451.56,
+         339.9
+        ],
+        [
+         451.58,
+         399.07
+        ],
+        [
+         413.35,
+         399.24
+        ]
+       ]
+      },
+      {
+       "key": "test/IR/image/test_098.jpg",
+       "points": [
+        [
+         604.86,
+         263.93
+        ],
+        [
+         639.83,
+         264.0
+        ],
+        [
+         639.79,
+         322.64
+        ],
+        [
+         604.84,
+         322.61
+        ]
+       ]
+      }
+     ],
+     "n_set": 219,
+     "n_absent": 0,
+     "verbatim_share": 0.0,
+     "covered_share": 0.4292237442922374
+    }
+   },
+   "count_guard": null,
+   "plan": {
+    "name": "L3",
+    "kind": "ladder",
+    "change": "v2 IR geometry; EO verbatim from probeC"
+   },
+   "write": {
+    "reasons": {
+     "n": 165,
+     "from_row": 165,
+     "fallback": 0,
+     "by_src": {
+      "vlm+clf+xm": 165
+     }
+    },
+    "xmc_rewrites": 0
+   },
+   "warnings": []
+  }
+ },
+ "upload_order": [
+  "L1_pseudo_only",
+  "L2",
+  "L3",
+  "primary"
+ ],
+ "upload_rule": "upload L1 -> L2 -> L3 -> primary, one at a time; stop at the last rung that did not drop on the leaderboard (each rung changes one thing). Nothing is uploaded by the pipeline.",
+ "reference": {
+  "primary": {
+   "IR_gray_hotspots": 40,
+   "IR_pseudo_hotspots": 87,
+   "cracks": 41
+  },
+  "probeB": {
+   "IR_gray_hotspots": 40,
+   "IR_pseudo_hotspots": 1091,
+   "cracks": 41
+  },
+  "probeC": {
+   "IR_gray_hotspots": 179,
+   "IR_pseudo_hotspots": 1091,
+   "cracks": 41
+  }
+ },
+ "hedge_sentence_H0": "推測為模組板破裂造成導電路徑受損及局部電阻增加，進而產生異常發熱。",
+ "sha256sums": [
+  "c907ca32e42770122a107d948dc9a8f74dd51b32f6daa8d7180ea2714ba2487e  sub_v2_L1_pseudo_only.json",
+  "b0d42fddc78cda428b79c1a412471b189676435e0d6cba9a039dff73800606c9  sub_v2_L2.json",
+  "dbf927dcda2de6c159adaf501d65f6dd95c74e6030c22f30abf8e81edfcd8d72  sub_v2_L3.json",
+  "572406708f31d98f506e6ce6e525c89750eec8f98ef46a8deac5e212b914df07  sub_v2_cliff_safe.json",
+  "8f19d591cb6fbb06e5b5f32321a28c82e1025f92b0792ae3796cbb71f3f7ff24  sub_v2_high_prec.json",
+  "5a4ade3573069ab6f956f5e8854a0314a938a59ecceeb5e4c5a0b0d44a73c943  sub_v2_primary.json"
+ ],
+ "runtime_sec": 16.8
+}

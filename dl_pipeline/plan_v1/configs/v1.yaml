@@ -1,0 +1,89 @@
+# plan_v1 central configuration (read by every stage via common.cfg()).
+# Budgets were sized from measured throughput on biglaptop (RTX 5090 Laptop 24 GB, 175 W):
+#   YOLO11x-seg EO@1536 b2 ~110 ms/img | YOLO11x-obb EO@1536 b4 ~40 ms/img
+#   YOLO11x-seg IR@1024 b4 ~100 ms/img (CPU-bound) | YOLO11x-obb IR@1024 b8 ~28 ms/img
+seed: 2026
+n_folds: 5
+
+stage1:
+  black_thr: 14
+  mask_open: 0            # morphology kernel (px) applied to raw fg mask; 0 = none (GT == fg exactly on EO)
+  mask_min_area: 20       # drop fg specks smaller than this (px)
+  eo_glare:
+    knee: 0.80            # L (0-1) above which soft-knee highlight compression starts
+    ratio: 0.35           # compression slope above the knee
+    clahe_clip: 1.6       # bounded CLAHE clip limit
+    clahe_tiles: 8
+    clahe_blend: 0.5      # blend of CLAHE'd L with compressed L (0 = no CLAHE)
+  ir_thermal:
+    color_thr: 2.0        # mean |R-G|+|G-B| > thr -> pseudo-colour image
+    palette_max_err: 18.0 # max median RGB distance to accept a palette inversion (else BT.601 luma)
+    rise_scale: 24.0      # ch1 = 128 + rise_scale * (I - median)/IQR
+    grad_sigma: 1.0
+  scene_cluster_thr: 0.12 # thumbnail distance threshold for near-duplicate scene clustering (folds)
+
+stage2:
+  conf_raw: 0.01          # keep raw predictions above this
+  nms_iou: 0.6
+  max_det: 500
+  tta_hflip: true
+  aug:
+    crack_paste_imgs: 160     # extra EO training images with crack module-swap copy-paste (per fold)
+    hotspot_paste_imgs: 120   # extra IR training images with hotspot module-swap
+    glare_imgs: 120           # extra EO normal images with synthetic specular glare
+    colormap_imgs: 200        # extra IR images with colormap round-trip
+    anomaly_oversample: 2     # repeat factor for images containing anomalies
+  models:
+    eo_seg: {weights: yolo11x-seg.pt, imgsz: 1536, batch: 2, epochs: 30, workers: 12, close_mosaic: 8}
+    eo_obb: {weights: yolo11x-obb.pt, imgsz: 1536, batch: 4, epochs: 40, workers: 12, close_mosaic: 8}
+    ir_seg: {weights: yolo11x-seg.pt, imgsz: 1024, batch: 4, epochs: 35, workers: 16, close_mosaic: 8}
+    ir_obb: {weights: yolo11x-obb.pt, imgsz: 1024, batch: 8, epochs: 50, workers: 16, close_mosaic: 10}
+  candidates:
+    fuse_iou: 0.5
+    min_score: 0.02
+
+stage3:
+  profile: reduced        # chosen by orchestrator: full 14.9 h vs reduced 8.1 h (swin b16 no ckpt, 6 ep, 4000 normals/ep, TTA none+hflip)
+  crop_size: {EO: 384, IR: 256}
+  normals_per_epoch: 6000
+  anomaly_repeat: 4
+  hardneg_weight: 3.0
+  epochs: 8
+  lr: 1.0e-4
+  wd: 0.05
+  loss: focal              # focal | asl
+  archs:
+    convnext: {timm: convnext_large.fb_in22k_ft_in1k_384, input: {EO: 384, IR: 256}, batch: 32}
+    swin: {timm: swin_large_patch4_window12_384.ms_in22k_ft_in1k, input: {EO: 384, IR: 384}, batch: 24}
+  tta: [none, hflip, vflip]
+
+stage4:
+  vlm:
+    model: Qwen/Qwen2.5-VL-7B-Instruct
+    lora_r: 16
+    lora_alpha: 32
+    epochs: 2
+    lr: 1.0e-4
+    grad_accum: 8
+    crop_px: 448
+    full_px: 640
+    min_p_anom: 0.05       # only candidates with stage3 p_anom >= this get VLM/MBR reasoning
+  clf:
+    model: hgb             # sklearn HistGradientBoosting / logistic fallback
+
+stage5:
+  search_iters: 400
+  workers: 20
+
+smoke:                      # deep-merged over the above when AICUP_SMOKE=1
+  stage2:
+    aug: {crack_paste_imgs: 8, hotspot_paste_imgs: 8, glare_imgs: 8, colormap_imgs: 8}
+    models:
+      eo_seg: {epochs: 1, imgsz: 640, batch: 2}
+      eo_obb: {epochs: 1, imgsz: 640, batch: 4}
+      ir_seg: {epochs: 1, imgsz: 512, batch: 4}
+      ir_obb: {epochs: 1, imgsz: 512, batch: 8}
+  stage3: {epochs: 1, normals_per_epoch: 300}
+  stage4: {vlm: {epochs: 1}}
+  stage5: {search_iters: 20}
+  smoke_fold_stems: 40      # stages restrict each fold's train/val/test lists to this many stems

@@ -1,0 +1,706 @@
+{
+ "seed": 2026,
+ "n_folds": 5,
+ "method": "near-duplicate units (shift-tolerant EO+IR thumbnails) -> stratified multi-objective balancer with same-scene leakage penalty (move/swap hill climbing, best of restarts)",
+ "scene_descriptor": "EO (64, 36) + IR (40, 32) gray+fg thumbnails, shift +-3 cells, mean-abs, averaged over modalities",
+ "scene_cluster_thr": 0.12,
+ "scene_unit_thr": 0.06,
+ "scene_dup_thr": 0.02,
+ "scene_leak_weight": 3.0,
+ "n_units": 340,
+ "unit_size_hist": {
+  "1": 147,
+  "2": 94,
+  "3": 34,
+  "4": 21,
+  "5": 11,
+  "6": 8,
+  "7": 4,
+  "8": 4,
+  "10": 2,
+  "11": 4,
+  "12": 1,
+  "13": 2,
+  "15": 1,
+  "18": 1,
+  "22": 1,
+  "24": 1,
+  "25": 1,
+  "27": 1,
+  "43": 1,
+  "86": 1
+ },
+ "n_segments": 166,
+ "segment_size_hist": {
+  "1": 29,
+  "2": 33,
+  "3": 20,
+  "4": 23,
+  "5": 14,
+  "6": 7,
+  "7": 5,
+  "8": 10,
+  "9": 1,
+  "10": 1,
+  "11": 5,
+  "12": 1,
+  "13": 1,
+  "14": 2,
+  "15": 1,
+  "17": 1,
+  "18": 3,
+  "20": 1,
+  "22": 1,
+  "23": 1,
+  "25": 1,
+  "30": 1,
+  "43": 1,
+  "45": 1,
+  "61": 1,
+  "90": 1
+ },
+ "per_group": {
+  "G01": {
+   "images": 288,
+   "units": 109,
+   "max_unit": 13,
+   "segments": 51,
+   "max_segment": 23,
+   "folds_present": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "images_per_fold": [
+    78,
+    56,
+    31,
+    67,
+    56
+   ]
+  },
+  "G02": {
+   "images": 197,
+   "units": 19,
+   "max_unit": 86,
+   "segments": 9,
+   "max_segment": 90,
+   "folds_present": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "images_per_fold": [
+    16,
+    13,
+    86,
+    24,
+    58
+   ]
+  },
+  "G03": {
+   "images": 23,
+   "units": 15,
+   "max_unit": 4,
+   "segments": 10,
+   "max_segment": 5,
+   "folds_present": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "images_per_fold": [
+    5,
+    5,
+    4,
+    5,
+    4
+   ]
+  },
+  "G04": {
+   "images": 305,
+   "units": 81,
+   "max_unit": 27,
+   "segments": 37,
+   "max_segment": 61,
+   "folds_present": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "images_per_fold": [
+    67,
+    66,
+    53,
+    64,
+    55
+   ]
+  },
+  "G05": {
+   "images": 11,
+   "units": 9,
+   "max_unit": 2,
+   "segments": 4,
+   "max_segment": 4,
+   "folds_present": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "images_per_fold": [
+    3,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "G06": {
+   "images": 4,
+   "units": 2,
+   "max_unit": 3,
+   "segments": 1,
+   "max_segment": 4,
+   "folds_present": [
+    0,
+    3
+   ],
+   "images_per_fold": [
+    3,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  "G07": {
+   "images": 58,
+   "units": 30,
+   "max_unit": 5,
+   "segments": 16,
+   "max_segment": 12,
+   "folds_present": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "images_per_fold": [
+    13,
+    11,
+    10,
+    11,
+    13
+   ]
+  },
+  "G08": {
+   "images": 7,
+   "units": 2,
+   "max_unit": 6,
+   "segments": 1,
+   "max_segment": 7,
+   "folds_present": [
+    0,
+    1
+   ],
+   "images_per_fold": [
+    1,
+    6,
+    0,
+    0,
+    0
+   ]
+  },
+  "G09": {
+   "images": 18,
+   "units": 1,
+   "max_unit": 18,
+   "segments": 1,
+   "max_segment": 18,
+   "folds_present": [
+    1
+   ],
+   "images_per_fold": [
+    0,
+    18,
+    0,
+    0,
+    0
+   ]
+  },
+  "G10": {
+   "images": 72,
+   "units": 46,
+   "max_unit": 6,
+   "segments": 21,
+   "max_segment": 8,
+   "folds_present": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "images_per_fold": [
+    14,
+    16,
+    13,
+    15,
+    14
+   ]
+  },
+  "G11": {
+   "images": 40,
+   "units": 21,
+   "max_unit": 5,
+   "segments": 12,
+   "max_segment": 13,
+   "folds_present": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "images_per_fold": [
+    8,
+    9,
+    7,
+    8,
+    8
+   ]
+  },
+  "G12": {
+   "images": 23,
+   "units": 5,
+   "max_unit": 11,
+   "segments": 3,
+   "max_segment": 11,
+   "folds_present": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "images_per_fold": [
+    6,
+    2,
+    2,
+    11,
+    2
+   ]
+  }
+ },
+ "optimizer": {
+  "cost": 4.2793253505256255,
+  "balance_cost": 3.3846218832096815,
+  "cut_link_frac": 0.29823448910531475,
+  "leak_weight": 3.0,
+  "restarts": 48,
+  "cost_quantiles": [
+   4.2793,
+   4.3541,
+   4.7467
+  ],
+  "n_units": 340,
+  "n_quantities": 161,
+  "n_reasons": 129,
+  "causes": [
+   "crack/外力撞擊",
+   "crack/破裂影響導電",
+   "crack/表層局部破損",
+   "hotspot/旁路二極體或電池串",
+   "hotspot/模組板破裂",
+   "hotspot/隱裂或電性異常",
+   "hotspot/電池片裂紋"
+  ]
+ },
+ "leakage": {
+  "nn_dist_other_fold_q1_5_25_50": [
+   0.0272,
+   0.0359,
+   0.0611,
+   0.082
+  ],
+  "nn_dist_same_fold_q1_5_25_50": [
+   0.0007,
+   0.0029,
+   0.0133,
+   0.0222
+  ],
+  "close_pairs_cross_fold": {
+   "D<0.03": {
+    "cross": 15,
+    "total": 2651,
+    "frac": 0.0057
+   },
+   "D<0.06": {
+    "cross": 624,
+    "total": 8272,
+    "frac": 0.0754
+   },
+   "D<0.12": {
+    "cross": 8898,
+    "total": 22872,
+    "frac": 0.389
+   }
+  },
+  "segments_split_across_folds": "38/166",
+  "closest_cross_unit_pairs": [
+   [
+    "train_0258",
+    "train_0595",
+    0.0202
+   ],
+   [
+    "train_0524",
+    "train_0688",
+    0.0202
+   ],
+   [
+    "train_0057",
+    "train_0373",
+    0.0203
+   ],
+   [
+    "train_0434",
+    "train_0484",
+    0.0204
+   ],
+   [
+    "train_0713",
+    "train_0810",
+    0.0208
+   ],
+   [
+    "train_0134",
+    "train_0169",
+    0.0209
+   ],
+   [
+    "train_0202",
+    "train_0835",
+    0.0211
+   ],
+   [
+    "train_0927",
+    "train_1005",
+    0.0213
+   ],
+   [
+    "train_0258",
+    "train_0403",
+    0.0214
+   ],
+   [
+    "train_0179",
+    "train_0523",
+    0.0216
+   ],
+   [
+    "train_0478",
+    "train_0553",
+    0.0216
+   ],
+   [
+    "train_0595",
+    "train_0783",
+    0.0216
+   ],
+   [
+    "train_0511",
+    "train_0867",
+    0.0217
+   ],
+   [
+    "train_0010",
+    "train_0179",
+    0.0218
+   ],
+   [
+    "train_0374",
+    "train_0434",
+    0.0219
+   ],
+   [
+    "train_0430",
+    "train_0797",
+    0.0223
+   ],
+   [
+    "train_0066",
+    "train_0543",
+    0.0223
+   ],
+   [
+    "train_0258",
+    "train_0659",
+    0.0226
+   ],
+   [
+    "train_0855",
+    "train_0980",
+    0.0228
+   ],
+   [
+    "train_0258",
+    "train_0994",
+    0.0229
+   ]
+  ]
+ },
+ "per_fold": [
+  {
+   "fold": 0,
+   "images": 214,
+   "groups": {
+    "G01": 78,
+    "G02": 16,
+    "G03": 5,
+    "G04": 67,
+    "G05": 3,
+    "G06": 3,
+    "G07": 13,
+    "G08": 1,
+    "G10": 14,
+    "G11": 8,
+    "G12": 6
+   },
+   "panels_eo": 3888,
+   "panels_ir": 3563,
+   "crack": 70,
+   "hotspot": 72,
+   "crack_imgs": 62,
+   "hot_imgs": 69,
+   "distinct_reasons": 77,
+   "distinct_crack_reasons": 32,
+   "distinct_hot_reasons": 45,
+   "causes": {
+    "crack/外力撞擊": 1,
+    "crack/破裂影響導電": 55,
+    "crack/表層局部破損": 14,
+    "hotspot/旁路二極體或電池串": 8,
+    "hotspot/模組板破裂": 45,
+    "hotspot/隱裂或電性異常": 16,
+    "hotspot/電池片裂紋": 3
+   },
+   "rare_group_anoms": {
+    "G03": {
+     "crack": 0,
+     "hotspot": 6
+    },
+    "G04": {
+     "crack": 57,
+     "hotspot": 49
+    },
+    "G07": {
+     "crack": 1,
+     "hotspot": 0
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "images": 204,
+   "groups": {
+    "G01": 56,
+    "G02": 13,
+    "G03": 5,
+    "G04": 66,
+    "G05": 2,
+    "G07": 11,
+    "G08": 6,
+    "G09": 18,
+    "G10": 16,
+    "G11": 9,
+    "G12": 2
+   },
+   "panels_eo": 4640,
+   "panels_ir": 4060,
+   "crack": 67,
+   "hotspot": 83,
+   "crack_imgs": 67,
+   "hot_imgs": 80,
+   "distinct_reasons": 73,
+   "distinct_crack_reasons": 28,
+   "distinct_hot_reasons": 45,
+   "causes": {
+    "crack/外力撞擊": 2,
+    "crack/破裂影響導電": 57,
+    "crack/表層局部破損": 8,
+    "hotspot/旁路二極體或電池串": 8,
+    "hotspot/模組板破裂": 59,
+    "hotspot/隱裂或電性異常": 13,
+    "hotspot/電池片裂紋": 3
+   },
+   "rare_group_anoms": {
+    "G03": {
+     "crack": 0,
+     "hotspot": 6
+    },
+    "G04": {
+     "crack": 63,
+     "hotspot": 64
+    },
+    "G07": {
+     "crack": 2,
+     "hotspot": 0
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "images": 208,
+   "groups": {
+    "G01": 31,
+    "G02": 86,
+    "G03": 4,
+    "G04": 53,
+    "G05": 2,
+    "G07": 10,
+    "G10": 13,
+    "G11": 7,
+    "G12": 2
+   },
+   "panels_eo": 9379,
+   "panels_ir": 9239,
+   "crack": 73,
+   "hotspot": 124,
+   "crack_imgs": 41,
+   "hot_imgs": 121,
+   "distinct_reasons": 81,
+   "distinct_crack_reasons": 29,
+   "distinct_hot_reasons": 52,
+   "causes": {
+    "crack/外力撞擊": 2,
+    "crack/破裂影響導電": 61,
+    "crack/表層局部破損": 10,
+    "hotspot/旁路二極體或電池串": 7,
+    "hotspot/模組板破裂": 34,
+    "hotspot/隱裂或電性異常": 82,
+    "hotspot/電池片裂紋": 1
+   },
+   "rare_group_anoms": {
+    "G03": {
+     "crack": 0,
+     "hotspot": 6
+    },
+    "G04": {
+     "crack": 67,
+     "hotspot": 33
+    },
+    "G07": {
+     "crack": 2,
+     "hotspot": 0
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "images": 208,
+   "groups": {
+    "G01": 67,
+    "G02": 24,
+    "G03": 5,
+    "G04": 64,
+    "G05": 2,
+    "G06": 1,
+    "G07": 11,
+    "G10": 15,
+    "G11": 8,
+    "G12": 11
+   },
+   "panels_eo": 4544,
+   "panels_ir": 3805,
+   "crack": 77,
+   "hotspot": 71,
+   "crack_imgs": 42,
+   "hot_imgs": 67,
+   "distinct_reasons": 76,
+   "distinct_crack_reasons": 29,
+   "distinct_hot_reasons": 47,
+   "causes": {
+    "crack/外力撞擊": 2,
+    "crack/破裂影響導電": 67,
+    "crack/表層局部破損": 8,
+    "hotspot/旁路二極體或電池串": 9,
+    "hotspot/模組板破裂": 35,
+    "hotspot/隱裂或電性異常": 23,
+    "hotspot/電池片裂紋": 4
+   },
+   "rare_group_anoms": {
+    "G03": {
+     "crack": 0,
+     "hotspot": 8
+    },
+    "G04": {
+     "crack": 74,
+     "hotspot": 39
+    },
+    "G07": {
+     "crack": 2,
+     "hotspot": 0
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "images": 212,
+   "groups": {
+    "G01": 56,
+    "G02": 58,
+    "G03": 4,
+    "G04": 55,
+    "G05": 2,
+    "G07": 13,
+    "G10": 14,
+    "G11": 8,
+    "G12": 2
+   },
+   "panels_eo": 7102,
+   "panels_ir": 5590,
+   "crack": 65,
+   "hotspot": 94,
+   "crack_imgs": 46,
+   "hot_imgs": 91,
+   "distinct_reasons": 87,
+   "distinct_crack_reasons": 34,
+   "distinct_hot_reasons": 53,
+   "causes": {
+    "crack/外力撞擊": 1,
+    "crack/破裂影響導電": 46,
+    "crack/表層局部破損": 18,
+    "hotspot/旁路二極體或電池串": 6,
+    "hotspot/模組板破裂": 26,
+    "hotspot/隱裂或電性異常": 56,
+    "hotspot/電池片裂紋": 6
+   },
+   "rare_group_anoms": {
+    "G03": {
+     "crack": 0,
+     "hotspot": 5
+    },
+    "G04": {
+     "crack": 49,
+     "hotspot": 31
+    },
+    "G07": {
+     "crack": 1,
+     "hotspot": 0
+    }
+   }
+  }
+ ]
+}
