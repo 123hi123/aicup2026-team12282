@@ -37,7 +37,7 @@ _open, _exists = builtins.open, os.path.exists
 def remap(p, writing=False):
     if not isinstance(p, (str, os.PathLike)):
         return p
-    s = os.fspath(p)
+    s = os.fspath(p).replace("/", "\\")   # Linux 相容：正規化分隔符，讓 os.path.join 產生的混合路徑也能被重導向
     if not s.lower().startswith(ROOT.lower() + "\\") and s.lower() != ROOT.lower():
         return p
     w = WORK + s[len(ROOT):]
